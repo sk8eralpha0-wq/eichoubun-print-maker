@@ -36,6 +36,9 @@ export function passageBlocks(p, inline, notes) {
   return paras;
 }
 
+/** 速さをはかる欄。1分あたりの語数は 語数×60÷秒 で出せる。 */
+export const timerBlock = (words) => [block(`<p class="timer">かかった時間 <u>　　　</u> 分 <u>　　　</u> 秒<span>1分あたりの語数（${words} × 60 ÷ 秒の合計）<u>　　　　</u> 語</span></p>`)];
+
 const ASK = {
   f: '本文中の（　）内の語を、必要なら語を補って、適切な形に直しなさい。',
   v: '本文中の空所に入る最も適切な語を、下の語群から1つずつ選んで書きなさい。',
@@ -73,9 +76,9 @@ export function questionBlocks(groups) {
 }
 
 const cell = (w, n, mode, show) => `<div class="word"><i>${n + 1}</i><span class="chk"></span><span class="w-en">${en(w.en)}</span><span class="w-ja">${mode === 'list' || show ? esc(w.ja.replace(/\n/g, ' ')) : ''}</span></div>`;
-export function vocabBlocks(words, mode, show = false) {
+export function vocabBlocks(words, mode, show = false, per = 2) {
   const out = [];
-  for (let i = 0; i < words.length; i += 2) out.push(block(`<div class="words ${mode}${i ? '' : ' first'}">${cell(words[i], i, mode, show)}${words[i + 1] ? cell(words[i + 1], i + 1, mode, show) : '<div class="word empty"></div>'}</div>`));
+  for (let i = 0; i < words.length; i += per) out.push(block(`<div class="words ${mode}${i ? '' : ' first'}${per === 3 ? ' three' : ''}">${Array.from({ length: per }, (_, k) => (words[i + k] ? cell(words[i + k], i + k, mode, show) : '<div class="word empty"></div>')).join('')}</div>`));
   return out;
 }
 

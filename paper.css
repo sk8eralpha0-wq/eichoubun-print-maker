@@ -77,3 +77,15 @@
 .sheet.tight .words.list .word{min-height:6.6mm;padding:.4mm 0}.sheet.tight .part:not(:first-child){margin-top:3.5mm}.sheet.tight .part{margin-bottom:2mm}
 .sheet.tight .q{margin-top:3.6mm}.sheet.tight .q.next{margin-top:1.6mm}.sheet.tight .ask{margin-bottom:1.2mm}.sheet.tight .g-en{line-height:1.7}
 .sheet.tight .line{height:7mm}.sheet.tight .line.full{height:7.5mm}.sheet.tight .pair{padding:.8mm 0}.sheet.tight .pair.top{margin-top:2mm}.sheet.tight .ans{padding:1mm 0}
+/* 紙の使い方。省紙＝行間をつめて続けてのせる、書き込み＝本文の行間と解答らんを広くする */
+.sheet .timer{border:1px solid #888;border-radius:1mm;padding:1.5mm 3mm;margin-bottom:3mm;display:flex;flex-wrap:wrap;gap:0 2mm;font-size:.9em}.sheet .timer u{text-decoration:none;border-bottom:1px solid #333}.sheet .timer span{margin-left:auto}
+.sheet.save{padding-top:9mm;padding-bottom:7mm}.sheet.save .sheet-head{margin-bottom:2.5mm}.sheet.save .passage{line-height:1.75}.sheet.save .passage.plain{line-height:1.55}
+.sheet.save .words.list .word{min-height:5.8mm;padding:.2mm 0}.sheet.save .q{margin-top:2.8mm}.sheet.save .q.next{margin-top:1.2mm}.sheet.save .part:not(:first-child){margin-top:3mm}.sheet.save .pair{padding:.4mm 0;line-height:1.4}.sheet.save .ans{padding:.6mm 0;line-height:1.4}
+.sheet.write .passage:not(.plain){line-height:3.2}.sheet.write .line{height:10mm}.sheet.write .line.full{height:11.5mm}.sheet.write .q.next{margin-top:4mm}
+.sheet.mini{--fs:9.5pt;--en:10.5pt}.size-l .sheet.mini{--fs:10.5pt;--en:11.5pt}.size-s .sheet.mini{--fs:9pt;--en:10pt}
+.sheet .words.three{grid-template-columns:repeat(3,1fr);gap:0 4mm}.sheet .three .word{grid-template-columns:4mm 3.4mm minmax(0,1fr) minmax(0,1.2fr);gap:1mm}.sheet .three .w-ja{font-size:.8em;line-height:1.25}
+.sheet.save{padding-left:14mm;padding-right:12mm}.paper-B5 .sheet.save{padding-left:12mm;padding-right:10mm}
+.sheet.save .pair,.sheet.save .ans{font-size:.88em}.sheet.save :is(.pair,.ans) .en{font-size:calc(var(--en)*.9)}.sheet.save .line{height:6.8mm}.sheet.save .line.full{height:7mm}.sheet.save .g-en{line-height:1.55}.sheet.save .opts,.sheet.save .grow{line-height:1.45}
+.sheet.save.mini .passage{line-height:1.65}
+.sheet.save.mini .passage{line-height:1.6}.sheet.save.mini .passage.plain{line-height:1.45}.sheet.save.mini :is(.pair,.ans){line-height:1.28;padding:.25mm 0}.sheet.save.mini .pair.top{margin-top:1mm}.sheet.save.mini :is(.pair i){line-height:1.6}
+.sheet.save.mini .q{margin-top:2mm}.sheet.save.mini .q.next{margin-top:.6mm}.sheet.save.mini .ask{margin-bottom:.6mm;line-height:1.35}.sheet.save.mini .ox{height:5.6mm}.sheet.save.mini .part{margin-bottom:1.2mm;padding-top:0}.sheet.save.mini .part:not(:first-child){margin-top:2mm}.sheet.save.mini .words.list .word{min-height:5mm}.sheet.save.mini .notes{margin-top:1.5mm;padding:1mm 2mm;line-height:1.55}.sheet.save.mini .hint{line-height:1.35}.sheet.save.mini .g-en{line-height:1.4}.sheet.save.mini .slots{gap:.5mm 9mm}

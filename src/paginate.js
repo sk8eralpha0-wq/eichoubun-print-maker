@@ -3,15 +3,16 @@ const SIZE = { A4: [210, 297], B5: [182, 257] };
 export const paperSize = (paper) => SIZE[paper];
 
 /** sections: [{ kind, title, sub, score, name, blocks, group }] → 用紙の要素の配列 */
-export function paginate(host, sections, { paper, size, footer }) {
+export function paginate(host, sections, { paper, size, footer, space: wish = 'normal' }) {
   host.className = `measure paper-${paper} size-${size}`;
   const all = [];
-  const lay = (sec, tight) => {
+  let space = wish;
+  const lay = (sec, tight, mini = false) => {
     const pages = [];
     let page, body, count = 0;
     const open = () => {
       page = document.createElement('section');
-      page.className = `sheet sheet-${sec.kind}${tight ? ' tight' : ''}`;
+      page.className = `sheet sheet-${sec.kind}${tight ? ' tight' : ''}${mini ? ' mini' : ''}${space === 'normal' ? '' : ` ${space}`}`;
       page.dataset.group = sec.group;
       page.innerHTML = `<header class="sheet-head${count ? ' small' : ''}"><div><small>${sec.sub}</small><h2>${sec.title}</h2></div>${sec.name && !count ? `<dl><div><dt>日付</dt><dd>　　月　　日</dd></div><div class="nm"><dt>名前</dt><dd></dd></div>${sec.score ? `<div><dt>得点</dt><dd class="sc">／${sec.score}</dd></div>` : ''}</dl>` : ''}</header><div class="sheet-body"></div><footer class="sheet-foot"><span>${footer}</span><span class="pg"></span></footer>`;
       host.append(page);
@@ -47,12 +48,13 @@ export function paginate(host, sections, { paper, size, footer }) {
     return pages;
   };
   for (const sec of sections) {
-    let pages = lay(sec, false);
-    // 最後の紙に少しだけあふれるときは、行間をつめて1枚減らせるか試す
-    if (pages.length > 1) {
-      const tight = lay(sec, true), drop = tight.length < pages.length ? pages : tight;
+    space = wish === 'write' && sec.kind !== 'reading' ? 'normal' : wish;   // 書き込みで広げるのは長文読解だけ
+    let pages = lay(sec, space === 'save');
+    // 最後の紙に少しだけあふれるときは、行間（省紙では文字も）をつめて1枚減らせるか試す
+    if (space !== 'write' && pages.length > 1) {
+      const small = lay(sec, true, space === 'save'), drop = small.length < pages.length ? pages : small;
       drop.forEach((x) => x.remove());
-      if (drop === pages) pages = tight;
+      if (drop === pages) pages = small;
     }
     all.push(...pages);
   }

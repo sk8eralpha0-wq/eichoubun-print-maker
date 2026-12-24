@@ -8,7 +8,7 @@ export const TYPES = [
   { id: 'r', label: '下線部が指すもの', group: '本文の中の問題' },
   { id: 't', label: '下線部和訳', group: '本文の中の問題' },
   { id: 'tf', label: '内容に合うか（○×）', group: '内容を読み取る問題' },
-  { id: 'mc', label: '英語の質問（記号）', group: '内容を読み取る問題' },
+  { id: 'mc', label: '選択式の質問（ア〜エ）', group: '内容を読み取る問題' },
   { id: 'qa', label: '英語の質問（英語で答える）', group: '内容を読み取る問題' },
   { id: 'desc', label: '日本語で説明', group: '内容を読み取る問題' },
 ];
@@ -72,8 +72,12 @@ const MARKS = {
 };
 export const MAX_COUNT = { f: 8, v: 8, o: 5, r: 5, t: 5, tf: 8, mc: 5, qa: 5, desc: 5 };
 
-/** picks から、印刷する設問の並びを作る。 */
-export function buildQuestions(passage, picks, seed) {
+/** 選択式の質問が日本語か英語か（中1のはじめの長文は日本語）。 */
+export const mcLanguage = (passage) => { const n = passage.pool.mc.filter((c) => /[ぁ-んァ-ヶ一-龠]/.test(c.q)).length; return !passage.pool.mc.length ? '' : n === passage.pool.mc.length ? '日本語' : n ? '日本語と英語' : '英語'; };
+
+/** picks から、印刷する設問の並びを作る。oldOrder は、選択肢の並べ方を変える前に印刷したプリントを開くとき。 */
+export function buildQuestions(passage, picks, seed, oldOrder = false) {
+  const places = shuffle([0, 1, 2, 3], random(`${passage.id}|${seed}|mc-place`));
   const groups = [];
   const inline = new Map();
   for (const { id } of TYPES) {
@@ -81,7 +85,12 @@ export function buildQuestions(passage, picks, seed) {
       const item = { ...c, mark: MARKS[id]?.(n) ?? `(${n + 1})` };
       const rnd = random(`${passage.id}|${seed}|${c.key}`);
       if (id === 'o') item.tokens = scramble(c.chunks, rnd);
-      if (id === 'mc') { item.shown = shuffle(c.options, rnd); item.answer = 'アイウエ'[item.shown.indexOf(c.options[0])]; }
+      if (id === 'mc') {
+        item.shown = shuffle(c.options, rnd);
+        // 正解の記号がかたよらないよう、問題ごとに正解の場所を変える（4問までは重ならない）
+        if (!oldOrder) { const at = places[passage.pool.mc.findIndex((x) => x.key === c.key) % 4], now = item.shown.indexOf(c.options[0]); [item.shown[at], item.shown[now]] = [item.shown[now], item.shown[at]]; }
+        item.answer = 'アイウエ'[item.shown.indexOf(c.options[0])];
+      }
       if (isInline(id)) inline.set(c.si, item);
       return item;
     });
