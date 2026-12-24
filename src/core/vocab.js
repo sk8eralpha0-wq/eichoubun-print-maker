@@ -5,12 +5,17 @@ const irregular = new Map(IRREGULAR);
 const irregularForms = new Set(IRREGULAR.map(([f]) => f));
 
 // 単語データの見出しに別の語としてのっていても、もとの動詞として扱う形
-const FORCE = new Map([['used', 'use'], ['thinking', 'think'], ['closed', 'close'], ['lives', 'live']]);
+const FORCE = new Map([['used', 'use'], ['thinking', 'think'], ['closed', 'close'], ['lives', 'live'], ['playing', 'play'], ['writing', 'write']]);
 // 単語データの意味が長文の読解に合いにくい語。長文プリントの中だけで、次の意味を使う（もとのデータは変えない）
 const READING_GLOSS = {
   give: '与える、あげる', hear: '聞く、～が聞こえる', move: '動く、動かす；引っ越す', show: '見せる、示す', smell: '～のにおいがする；におい',
   plan: '計画（する）', practice: '練習（する）', waste: 'むだにする；むだ', around: '～のまわりに［を］', close: '閉じる、閉まる；近い',
   live: '住む、生きる', back: 'もどって；後ろ、背中', like: '～が好きだ；～のような', class: '授業、クラス', enough: '十分な、十分に', wish: '願う、～であればいいのにと思う',
+  take: '取る、持っていく；（乗り物に）乗る；（時間が）かかる', read: '読む', while: '～している間に；しばらくの間', stand: '立つ、立っている', rare: 'めずらしい', pretty: 'かわいい、きれいな；とても', cross: 'わたる、横切る', desert: '砂漠',
+  fan: 'ファン；うちわ', raise: '上げる', garden: '庭、畑', clean: 'きれいな；掃除する', field: '野原、畑、競技場', sign: '看板、標識；しるし', root: '根', serve: '（食べ物を）出す',
+  shade: '日かげ', taste: '～の味がする；味', video: '動画', thick: '太い、厚い', thin: '細い、うすい、やせた', afraid: 'こわがって、恐れて', call: '電話をかける；呼ぶ', hurry: '急ぐ；急ぐこと',
+  hurt: '痛む、傷つける', welcome: 'ようこそ；歓迎する', fall: '落ちる；秋', iron: '鉄；アイロン', guide: 'ガイド、案内（する）', grow: '育つ、育てる；～になる', plant: '植物；植える', pick: 'つむ、拾う、選ぶ',
+  connect: 'つなぐ', quickly: 'すばやく、すぐに', rock: '岩；ロック（音楽）', thank: '感謝する', hard: '難しい、かたい；一生懸命に', rise: '上がる、昇る', perfect: '完ぺきな', shy: '内気な、恥ずかしがりの',
 };
 export const STOP = new Set(`a an the i you he she it we they me him her us them my your his its our their mine yours hers ours theirs myself yourself himself herself itself ourselves themselves this that these those be am is are was were been being do does did have has had can could will would shall should may might must not no cannot yes and or but so if as at by for from in into of off on onto out over to up with about after before than then there here who whom whose which what when where why how very too also just only oh hi hello mr ms mrs dr ok let some any one two three four five six seven eight nine ten many much`.split(' '));
 
@@ -95,14 +100,15 @@ export function createVocab(words) {
 
   /**
    * 本文に出てくる語を、出てきた順に返す。
-   * sentences: 英文の配列／gloss: 本文での意味（あれば優先）
+   * lines: 英文の配列／gloss: 本文での意味（あれば優先。'leaf:葉' のように見出し語も指定できる）／skip: 出さない見出し語
    * 戻り値 { found: [{ en, ja, kana, grade, si }], unknown: [{ en, si }] }
    */
-  function scan(sentences, gloss = {}, skip = []) {
+  function scan(lines, gloss = {}, skip = []) {
+    const sentences = lines.map((s) => s.replace(/^[A-Z][A-Za-z. ]{0,11}: /, ''));   // 会話の「話し手: 」は語として数えない
     const found = new Map(), unknown = new Map();
     // 文の途中でも大文字で始まる語は、固有名詞とみなす
     const proper = new Set();
-    for (const s of sentences) for (const { w, at } of tokenize(s)) if (/^[A-Z]/.test(w) && w !== 'I' && at > 0 && !/[.?!"“]\s*["“]?$/.test(s.slice(0, at))) proper.add(norm(w).replace(/'s$/, ''));
+    for (const s of sentences) for (const { w, at } of tokenize(s)) if (/^[A-Z]/.test(w) && w !== 'I' && at > 0 && !/[.?!:"“]\s*["“]?$/.test(s.slice(0, at))) proper.add(norm(w).replace(/'s$/, ''));
     sentences.forEach((s, si) => {
       const toks = tokenize(s);
       toks.forEach((t, i) => {
@@ -116,8 +122,10 @@ export function createVocab(words) {
         const hit = lookup(t.w);
         if (hit) {
           if (STOP.has(hit.key)) return;
-          const en = /^[A-Z]/.test(hit.word.en) ? hit.word.en : hit.key;
-          if (!found.has(en)) found.set(en, { en, ja: gloss[low] ?? gloss[hit.key] ?? READING_GLOSS[hit.key] ?? hit.word.ja, kana: hit.word.kana, grade: hit.word.grade, si });
+          const own = gloss[low] ?? gloss[hit.key], named = own?.match(/^([a-z]+):(.+)$/);
+          const en = named ? named[1] : /^[A-Z]/.test(hit.word.en) ? hit.word.en : hit.key;
+          if (skip.includes(en)) return;
+          if (!found.has(en)) found.set(en, { en, ja: named?.[2] ?? own ?? READING_GLOSS[hit.key] ?? hit.word.ja, kana: hit.word.kana, grade: hit.word.grade, si });
         } else if (low.length > 2 && !low.includes('-')) {
           if (!unknown.has(low)) unknown.set(low, { en: low, si });
           if (/^[a-z]/.test(t.w)) unknown.get(low).lower = true;   // いつも大文字で始まる語は名前とみなして出さない

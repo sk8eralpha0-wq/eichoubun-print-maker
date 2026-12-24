@@ -73,3 +73,7 @@
 }
 
 .sheet .words.list .word{min-height:7.8mm}
+/* 行間をつめた用紙（1枚減らせるときだけ使う） */
+.sheet.tight .words.list .word{min-height:6.6mm;padding:.4mm 0}.sheet.tight .part:not(:first-child){margin-top:3.5mm}.sheet.tight .part{margin-bottom:2mm}
+.sheet.tight .q{margin-top:3.6mm}.sheet.tight .q.next{margin-top:1.6mm}.sheet.tight .ask{margin-bottom:1.2mm}.sheet.tight .g-en{line-height:1.7}
+.sheet.tight .line{height:7mm}.sheet.tight .line.full{height:7.5mm}.sheet.tight .pair{padding:.8mm 0}.sheet.tight .pair.top{margin-top:2mm}.sheet.tight .ans{padding:1mm 0}

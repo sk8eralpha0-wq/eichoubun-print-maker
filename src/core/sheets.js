@@ -60,7 +60,7 @@ export function questionBlocks(groups) {
     }
     const rows = g.items.map((i) => {
       if (g.type === 'tf') return `<div class="row"><b>${i.mark}</b><span class="grow">${esc(i.q)}</span><span class="ox"></span>${t(i)}</div>`;
-      if (g.type === 'mc') return `<div class="row"><b>${i.mark}</b><div class="grow">${en(i.q)}<ol class="opts${Math.max(...i.shown.map((o) => o.length)) > 26 ? ' one' : ''}">${i.shown.map((o, n) => `<li><b>${'アイウエ'[n]}</b>${en(o)}</li>`).join('')}</ol></div><span class="ox"></span>${t(i)}</div>`;
+      if (g.type === 'mc') return `<div class="row"><b>${i.mark}</b><div class="grow">${hasJa(i.q) ? esc(i.q) : en(i.q)}<ol class="opts${Math.max(...i.shown.map((o) => o.length)) > 26 ? ' one' : ''}">${i.shown.map((o, n) => `<li><b>${'アイウエ'[n]}</b>${hasJa(o) ? `<span>${esc(o)}</span>` : en(o)}</li>`).join('')}</ol></div><span class="ox"></span>${t(i)}</div>`;
       if (g.type === 'o') return `<div class="row"><b>${i.mark}</b><div class="grow">${i.ja ? `<span class="hint">${esc(i.ja)}</span>` : ''}${line('full')}</div>${t(i)}</div>`;
       if (g.type === 'r') return `<div class="row"><b>${i.mark}</b><div class="grow r-line">${en(i.text)}<i>＝</i>${line('fill')}</div>${t(i)}</div>`;
       if (g.type === 't') return `<div class="row"><b>${i.mark}</b><div class="grow">${line('full')}${i.text.length > 45 ? line('full') : ''}</div>${t(i)}</div>`;
@@ -110,7 +110,7 @@ function answerText(type, i) {
   if (type === 'r') return esc(i.arg);
   if (type === 't') return i.ja ? esc(i.ja) : `${none} ${en(i.text)}`;
   if (type === 'tf') return `<b class="big">${i.ok ? '○' : '×'}</b>${i.note ? `<small>${esc(i.note)}</small>` : ''}`;
-  if (type === 'mc') return `<b class="big">${i.answer}</b>${en(i.options[0])}`;
+  if (type === 'mc') return `<b class="big">${i.answer}</b>${hasJa(i.options[0]) ? esc(i.options[0]) : en(i.options[0])}`;
   return i.a ? (hasJa(i.a) ? esc(i.a) : en(i.a)) : none;
 }
 export function answerBlocks({ groups, words, wordTest, items }) {

@@ -15,13 +15,14 @@ export function parseMarked(source) {
     const [, type, raw, arg] = m;
     const chunks = type === 'o' ? raw.split(' ').map((c) => c.replace(/_/g, ' ')) : null;
     let text = raw.replace(/_/g, ' ');
-    if (type === 'o' && /^["“]?$/.test(en)) text = text[0].toUpperCase() + text.slice(1);
+    if (type === 'o' && /(^|: |[.?!] )["“]?$/.test(en)) text = text[0].toUpperCase() + text.slice(1);
     cands.push({ type, start: en.length, end: en.length + text.length, text, arg, chunks });
     en += text;
     last = m.index + m[0].length;
   }
   en += src.slice(last);
-  if (trans) cands.push({ type: 't', start: 0, end: en.length, text: en });
+  const label = en.match(/^[A-Z][A-Za-z. ]{0,11}: /)?.[0].length ?? 0;
+  if (trans) cands.push({ type: 't', start: label, end: en.length, text: en.slice(label) });
   return { en, cands };
 }
 
@@ -30,7 +31,7 @@ function finish(passage, paras) {
   const all = paras.map((p) => p.map((s) => ({ ...s, i: i++ })));
   const sentences = all.flat();
   const pool = { f: [], v: [], o: [], r: [], t: [], tf: [], mc: [], qa: [], desc: [] };
-  for (const s of sentences) for (const c of s.cands) pool[c.type].push({ ...c, key: `${c.type}:${s.i}:${c.start}`, si: s.i, ja: s.ja });
+  for (const s of sentences) for (const c of s.cands) pool[c.type].push({ ...c, key: `${c.type}:${s.i}:${c.start}`, si: s.i, ja: /^[A-Z][A-Za-z. ]{0,11}: /.test(s.en) ? s.ja.replace(/^[^：]{1,10}：/, '') : s.ja });
   (passage.tf ?? []).forEach(([q, ok, note], n) => pool.tf.push({ type: 'tf', key: `tf:${n}`, q, ok: !!ok, note: note ?? '' }));
   (passage.mc ?? []).forEach(([q, options], n) => pool.mc.push({ type: 'mc', key: `mc:${n}`, q, options }));
   (passage.qa ?? []).forEach(([q, a], n) => pool.qa.push({ type: 'qa', key: `qa:${n}`, q, a }));

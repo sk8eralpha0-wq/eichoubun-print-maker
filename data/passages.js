@@ -1,3 +1,7 @@
+import { G1 } from './passages-g1.js';
+import { G2 } from './passages-g2.js';
+import { G3 } from './passages-g3.js';
+
 // 内蔵のオリジナル長文（このアプリのために書き下ろしたもの。教科書・入試問題からの転載はしない）。
 //
 // 本文は段落 → 文 [英文, 日本語訳]。英文の中の印から設問を作る（1つの文から出すのは1問だけ）。
@@ -10,9 +14,11 @@
 // qa：英問英答 [質問, 答え]／desc：日本語で説明 [問い, 答え]
 // skip：本文では別の意味になるので、単語の準備に出さない表現
 // gloss：本文での意味（単語データの意味より優先）／notes：本文の下に付ける（注）
+// unit：この単元まで習えば読める（単元別の画面でここに並ぶ）。units：文法の準備に出す単元
 export const PASSAGES = [
+  ...G1, ...G2, ...G3,
   {
-    id: 'g1-friend', grade: 1, title: 'My Friend Emma', ja: '友達のエマ', genre: '人物紹介', units: ['g1-u06', 'g1-u12', 'g1-u09'],
+    id: 'g1-friend', unit: 'g1-u12', grade: 1, title: 'My Friend Emma', ja: '友達のエマ', genre: '人物紹介', units: ['g1-u06', 'g1-u12', 'g1-u09'],
     notes: {}, gloss: { from: '～出身の', near: '～の近くに' },
     text: [
       [
@@ -59,7 +65,7 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g1-lunch', grade: 1, title: 'Lunch Time at Our School', ja: '学校の昼食の時間', genre: '学校生活', units: ['g1-u17', 'g1-u05', 'g1-u13'],
+    id: 'g1-lunch', unit: 'g1-u17', grade: 1, title: 'Lunch Time at Our School', ja: '学校の昼食の時間', genre: '学校生活', units: ['g1-u17', 'g1-u05', 'g1-u13'],
     notes: { menu: '献立' }, gloss: { clock: '時計', carry: '運ぶ', turn: '順番', serve: '（食事を）出す・配る' },
     text: [
       [
@@ -107,7 +113,7 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g1-cat', grade: 1, title: 'A Cat in the Rain', ja: '雨の中のねこ', genre: '物語', units: ['g1-u14', 'g1-u15', 'g1-u16'],
+    id: 'g1-cat', unit: 'g1-u17', grade: 1, title: 'A Cat in the Rain', ja: '雨の中のねこ', genre: '物語', units: ['g1-u14', 'g1-u15', 'g1-u16'],
     notes: { 'meow': 'ニャー（ねこの鳴き声）', 'collar': '首輪' }, gloss: { cold: '寒い・冷たい', last: 'この前の', hard: '激しく', home: '家へ' },
     text: [
       [
@@ -156,14 +162,14 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g1-sports', grade: 1, title: 'Our Big Rope', ja: '私たちの大なわ', genre: '学校行事', units: ['g1-u14', 'g1-u08', 'g1-u11'],
+    id: 'g1-sports', unit: 'g1-u16', grade: 1, title: 'Our Big Rope', ja: '私たちの大なわ', genre: '学校行事', units: ['g1-u14', 'g1-u08', 'g1-u11'],
     notes: { rope: 'なわ' }, gloss: { fall: '転ぶ', time: '～回', back: '背中', sound: '音', drum: '太鼓' },
     text: [
       [
         ['Our sports day was on {v:October} 10.', '私たちの運動会は10月10日でした。'],
         ['*My class {f:practiced|practice} jump rope every morning for three weeks.', '私のクラスは3週間、毎朝なわとびを練習しました。'],
         ['At first, we {o:jumped only_five times}.', '最初は、5回しかとべませんでした。'],
-        ['Some students {f:were|be} angry, and some students did not come to practice.', '怒っている生徒もいたし、練習に来ない生徒もいました。'],
+        ['Some students {f:were|be} angry, and some students did not come.', '怒っている生徒もいたし、練習に来ない生徒もいました。'],
       ],
       [
         ['One day, our leader Mai {f:brought|bring} a drum.', 'ある日、リーダーのマイが太鼓を持ってきました。'],
@@ -174,7 +180,7 @@ export const PASSAGES = [
         ['We jumped twenty times on that day!', 'その日、私たちは20回とびました。'],
       ],
       [
-        ['On sports day, we {o:were not the best team}.', '運動会で、私たちは一番のチームではありませんでした。'],
+        ['On sports day, our class {o:did not win the race}.', '運動会で、私たちのクラスは競争に勝ちませんでした。'],
         ['*We jumped thirty times, and Class B {f:jumped|jump} forty times.', '私たちは30回、B組は40回とびました。'],
         ['But {v:everyone} in our class was smiling.', 'でも、私たちのクラスはみんなほほえんでいました。'],
         ['Mai played {r:it|太鼓} again after school, and we jumped once more under the blue sky.', 'マイは放課後にもう一度それをたたき、私たちは青空の下でもう一度とびました。'],
@@ -188,13 +194,13 @@ export const PASSAGES = [
       ['クラスのみんなは結果にがっかりして泣いた。', 0, 'everyone in our class was smiling とある。'],
     ],
     mc: [
-      ['What did Mai bring to practice?', ['A drum.', 'A new rope.', 'A picture.', 'A ball.']],
+      ['What did Mai bring one day?', ['A drum.', 'A new rope.', 'A picture.', 'A ball.']],
       ['How many times did the class jump on sports day?', ['Thirty times.', 'Five times.', 'Twenty times.', 'Forty times.']],
     ],
     qa: [
       ['When was the sports day?', 'It was on October 10.'],
       ['Who was the leader of the class?', 'Mai was.'],
-      ['Did all the students come to practice at first?', "No, they didn't."],
+      ['Did all the students practice at first?', "No, they didn't."],
     ],
     desc: [
       ['マイは練習のとき、何を見るように言いましたか。日本語で書きなさい。', '友達の背中。'],
@@ -202,7 +208,7 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g2-library', grade: 2, title: 'A Little Library on the Street', ja: '道ばたの小さな図書館', genre: '地域・社会', units: ['g2-u08', 'g2-u10', 'g2-u09'], skip: ['a little'],
+    id: 'g2-library', unit: 'g2-u10', grade: 2, title: 'A Little Library on the Street', ja: '道ばたの小さな図書館', genre: '地域・社会', units: ['g2-u08', 'g2-u10', 'g2-u09'], skip: ['a little'],
     notes: {}, gloss: { little: '小さい', leave: '置いていく', mind: '心', front: '前', closed: '閉まった', return: '返す' },
     text: [
       [
@@ -221,7 +227,7 @@ export const PASSAGES = [
       ],
       [
         ['One day, Mr. Ono {f:found|find} a letter in a book.', 'ある日、小野さんは本の中に手紙を見つけました。'],
-        ['It was from a girl {v:named} Rio.', 'それはリオという名前の女の子からでした。'],
+        ['It was from a {v:girl}, and her name was Rio.', 'それは女の子からで、名前はリオといいました。'],
         ['*"I didn\'t like reading before, but I enjoyed {f:reading|read} this story."', '「前は読書が好きではなかったけれど、この物語は楽しく読みました。」'],
         ['"Now I {o:want to write my own} story."', '「今は自分の物語を書きたいです。」'],
         ['Mr. Ono smiled and put the letter on his {v:wall}.', '小野さんはほほえんで、その手紙を壁にはりました。'],
@@ -250,7 +256,7 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g2-homestay', grade: 2, title: 'An E-mail from Lucas', ja: 'ルーカスからのメール', genre: 'メール', units: ['g2-u05', 'g2-u06', 'g2-u10'],
+    id: 'g2-homestay', unit: 'g2-u10', grade: 2, title: 'An E-mail from Lucas', ja: 'ルーカスからのメール', genre: 'メール', units: ['g2-u05', 'g2-u06', 'g2-u10'],
     notes: { 'host family': 'ホストファミリー（留学生を受け入れる家族）' }, gloss: { stay: '滞在する', free: '自由な', worry: '心配する', weather: '天気' },
     text: [
       [
@@ -271,7 +277,7 @@ export const PASSAGES = [
       [
         ['I have one question.', '1つ質問があります。'],
         ['My mother wants to cook something special when you {v:arrive}.', '母は、きみが着いたら何か特別なものを作りたがっています。'],
-        ['Is there any {v:food} that you cannot eat?', '食べられない食べ物はありますか。'],
+        ['What is your favorite {v:food}?', 'きみのいちばん好きな食べ物は何ですか。'],
         ['*Please tell me before you leave Japan.', '日本を出発する前に教えてください。'],
         ['Also, my school friends {o:want to learn about Japanese} festivals.', 'それから、ぼくの学校の友達が日本のお祭りについて知りたがっています。'],
         ['Could you show {r:them|ルーカスの学校の友達} some pictures?', '彼らに写真を見せてもらえますか。'],
@@ -296,12 +302,12 @@ export const PASSAGES = [
       ["Who will teach Haruto to ski if he can't?", "Lucas's sister will."],
     ],
     desc: [
-      ['ルーカスが、日本を出発する前に教えてほしいと言っていることは何ですか。日本語で書きなさい。', '（ハルトに）食べられない食べ物があるかどうか。'],
+      ['ルーカスが、日本を出発する前に教えてほしいと言っていることは何ですか。日本語で書きなさい。', 'ハルトのいちばん好きな食べ物。'],
       ['ルーカスはハルトに、学校の友達に何をしてほしいと頼んでいますか。日本語で書きなさい。', '（日本のお祭りの）写真を見せること。'],
     ],
   },
   {
-    id: 'g2-class-survey', grade: 2, title: 'How Do You Come to School?', ja: '通学についてのスピーチ', genre: 'スピーチ・調査', units: ['g2-u11', 'g2-u12', 'g2-u10'],
+    id: 'g2-class-survey', unit: 'g2-u12', grade: 2, title: 'How Do You Come to School?', ja: '通学についてのスピーチ', genre: 'スピーチ・調査', units: ['g2-u11', 'g2-u12', 'g2-u10'],
     notes: { survey: '調査' }, gloss: { way: '方法', minute: '分', foot: '足（on foot 徒歩で）', result: '結果' },
     text: [
       [
@@ -351,13 +357,13 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g2-washi', grade: 2, title: 'Paper for a Thousand Years', ja: '千年もつ紙', genre: '日本文化', units: ['g2-u13', 'g2-u14', 'g2-u12'],
+    id: 'g2-washi', unit: 'g2-u14', grade: 2, title: 'Paper for a Thousand Years', ja: '千年もつ紙', genre: '日本文化', units: ['g2-u13', 'g2-u14', 'g2-u12'],
     notes: { kozo: 'コウゾ（和紙の原料になる木）', museum: '博物館・美術館' }, gloss: { last: '長持ちする', long: '長い', light: '軽い', repair: '修理する', thin: 'うすい' },
     text: [
       [
         ['Do you know washi?', '和紙を知っていますか。'],
         ['It is traditional Japanese paper, and it {f:is|be} made from plants such as kozo.', 'それは日本の伝統的な紙で、コウゾなどの植物から作られます。'],
-        ['*Washi has been {f:used|use} in Japan for more than a thousand years.', '和紙は日本で千年以上使われています。'],
+        ['*Japanese people have {f:used|use} washi for more than a thousand years.', '日本人は千年以上、和紙を使っています。'],
         ['It is thin and light, but it is {v:stronger} than it looks.', 'うすくて軽いですが、見た目より丈夫です。'],
         ['Some very old books can still be read because {o:they were made of washi}.', 'とても古い本の中には、和紙で作られているので今でも読めるものがあります。'],
       ],
@@ -371,7 +377,7 @@ export const PASSAGES = [
         ['She has {f:made|make} washi for five years.', '彼女は5年間、和紙を作っています。'],
         ['"The winter work is hard because we use very {v:cold} water," she says.', '「とても冷たい水を使うので、冬の仕事は大変です」と彼女は言います。'],
         ['"But I {o:have never wanted to stop}."', '「でも、やめたいと思ったことは一度もありません。」'],
-        ['"The paper that I make today will be here after I am {v:gone}."', '「今日私が作る紙は、私がいなくなったあともここに残ります。」'],
+        ['"I make paper today, and it will still be here after I am {v:gone}."', '「私は今日紙を作り、それは私がいなくなったあともここに残ります。」'],
         ['*"When I think about {r:that|今日作った紙が、自分がいなくなったあとも残ること}, I feel proud."', '「そのことを考えると、誇らしい気持ちになります。」'],
       ],
     ],
@@ -389,7 +395,7 @@ export const PASSAGES = [
     qa: [
       ['Is washi stronger than it looks?', 'Yes, it is.'],
       ['What are repaired with washi around the world?', 'Old pictures and books (in museums) are.'],
-      ['How long has washi been used in Japan?', 'It has been used for more than a thousand years.'],
+      ['How long have Japanese people used washi?', 'They have used it for more than a thousand years.'],
     ],
     desc: [
       ['とても古い本が今でも読めるのは、なぜですか。日本語で書きなさい。', '（丈夫な）和紙で作られているから。'],
@@ -397,7 +403,7 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g3-clock', grade: 3, title: 'The Station Clock', ja: '駅の時計', genre: '物語', units: ['g3-u01', 'g3-u08', 'g3-u03'],
+    id: 'g3-clock', unit: 'g3-u08', grade: 3, title: 'The Station Clock', ja: '駅の時計', genre: '物語', units: ['g3-u01', 'g3-u08', 'g3-u03'],
     notes: { conductor: '車掌', digital: 'デジタルの', fix: '～を修理する', polish: '～をみがく' }, gloss: { fix: '修理する', hands: '（時計の）針', stopped: '止まった', turn: '回す', kept: '～し続けた（keepの過去形）', minute: '分', platform: '（駅の）ホーム' },
     text: [
       [
@@ -437,7 +443,7 @@ export const PASSAGES = [
       ['ナオは将来、時計職人になると決めた。', 0, 'Nao has not decided her future job yet とある。'],
     ],
     mc: [
-      ['Why did Nao feel sad?', ['She heard that the old clock would be replaced.', 'She could not find her grandfather.', 'She had to leave her town.', 'She broke the clock by mistake.']],
+      ['Why did Nao feel sad?', ['She heard that the station would buy a new clock.', 'She could not find her grandfather.', 'She had to leave her town.', 'She broke the clock by mistake.']],
       ['What did Mr. Kudo do for Nao?', ['He showed her how to fix the clock.', 'He bought a new clock for the station.', 'He told her stories about trains.', 'He closed his shop to help her.']],
       ['What happened on the last day of the month?', ['The clock was put back on the wall.', 'The station was closed.', 'A digital clock was bought.', 'Nao started a new job.']],
     ],
@@ -453,7 +459,7 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g3-foodloss', grade: 3, title: 'The Bread That Was Left', ja: '残ったパン', genre: '環境・社会', units: ['g3-u07', 'g3-u08', 'g3-u02'],
+    id: 'g3-foodloss', unit: 'g3-u08', grade: 3, title: 'The Bread That Was Left', ja: '残ったパン', genre: '環境・社会', units: ['g3-u07', 'g3-u08', 'g3-u02'],
     notes: { 'throw away': '～を捨てる', waste: '～をむだにする', freezer: '冷凍庫' }, gloss: { left: '残された', last: 'この前の', order: '注文する', matter: '重要である', simple: '簡単な' },
     text: [
       [
@@ -468,7 +474,7 @@ export const PASSAGES = [
         ['*That night, I read about food {f:thrown|throw} away in Japan.', 'その夜、私は日本で捨てられる食べ物について読みました。'],
         ['I learned that a lot of {o:food which can_still be eaten} is wasted every day.', 'まだ食べられる多くの食べ物が毎日むだにされていると知りました。'],
         ['I also learned that about {v:half} of it comes from our homes.', 'また、その約半分が家庭から出ていると知りました。'],
-        ['It {o:was not only a problem} for stores.', 'それは店だけの問題ではなかったのです。'],
+        ['It {o:was not_only a problem} for stores.', 'それは店だけの問題ではなかったのです。'],
         ['It was {v:my} problem, too.', '私の問題でもありました。'],
       ],
       [
@@ -510,7 +516,7 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g3-words', grade: 3, title: 'Words Without a Twin', ja: '訳せないことば', genre: 'ことば・異文化', units: ['g3-u05', 'g3-u03', 'g3-u06'],
+    id: 'g3-words', unit: 'g3-u08', grade: 3, title: 'Words Without a Twin', ja: '訳せないことば', genre: 'ことば・異文化', units: ['g3-u05', 'g3-u03', 'g3-u06'],
     notes: { translate: '～を翻訳する', dictionary: '辞書' }, gloss: { mean: '意味する', mind: '心', exact: '正確な', heavy: '重い', twin: 'ふたごの一方', express: '表現する' },
     text: [
       [
@@ -565,7 +571,7 @@ export const PASSAGES = [
     ],
   },
   {
-    id: 'g3-robot', grade: 3, title: 'If I Had a Robot Friend', ja: 'もしロボットの友達がいたら', genre: '科学・意見文', units: ['g3-u09', 'g3-u06', 'g3-u04'],
+    id: 'g3-robot', unit: 'g3-u09', grade: 3, title: 'If I Had a Robot Friend', ja: 'もしロボットの友達がいたら', genre: '科学・意見文', units: ['g3-u09', 'g3-u06', 'g3-u04'],
     notes: { 'nursing home': '介護施設', seal: 'アザラシ' }, gloss: { mind: '心', lonely: 'さびしい', hold: '抱く', mean: '意味する', nod: 'うなずく', real: '本物の', wish: '～であればいいのにと思う', battery: '電池' },
     text: [
       [

@@ -5,12 +5,13 @@ export const paperSize = (paper) => SIZE[paper];
 /** sections: [{ kind, title, sub, score, name, blocks, group }] → 用紙の要素の配列 */
 export function paginate(host, sections, { paper, size, footer }) {
   host.className = `measure paper-${paper} size-${size}`;
-  const pages = [];
-  for (const sec of sections) {
+  const all = [];
+  const lay = (sec, tight) => {
+    const pages = [];
     let page, body, count = 0;
     const open = () => {
       page = document.createElement('section');
-      page.className = `sheet sheet-${sec.kind}`;
+      page.className = `sheet sheet-${sec.kind}${tight ? ' tight' : ''}`;
       page.dataset.group = sec.group;
       page.innerHTML = `<header class="sheet-head${count ? ' small' : ''}"><div><small>${sec.sub}</small><h2>${sec.title}</h2></div>${sec.name && !count ? `<dl><div><dt>日付</dt><dd>　　月　　日</dd></div><div class="nm"><dt>名前</dt><dd></dd></div>${sec.score ? `<div><dt>得点</dt><dd class="sc">／${sec.score}</dd></div>` : ''}</dl>` : ''}</header><div class="sheet-body"></div><footer class="sheet-foot"><span>${footer}</span><span class="pg"></span></footer>`;
       host.append(page);
@@ -18,7 +19,8 @@ export function paginate(host, sections, { paper, size, footer }) {
       pages.push(page);
       count += 1;
     };
-    const full = () => body.scrollHeight > body.clientHeight + 1;
+    // 下の端ぎりぎりだと解答らんの線が切れるので、少し余裕をみる
+    const full = () => body.scrollHeight > body.clientHeight + 1 || (body.lastElementChild?.getBoundingClientRect().bottom ?? 0) > body.getBoundingClientRect().bottom - 3;
     const add = (html) => { body.insertAdjacentHTML('beforeend', html); return body.lastElementChild; };
     open();
     for (let i = 0; i < sec.blocks.length; i += 1) {
@@ -42,8 +44,19 @@ export function paginate(host, sections, { paper, size, footer }) {
         if (rest.length) open();
       }
     }
+    return pages;
+  };
+  for (const sec of sections) {
+    let pages = lay(sec, false);
+    // 最後の紙に少しだけあふれるときは、行間をつめて1枚減らせるか試す
+    if (pages.length > 1) {
+      const tight = lay(sec, true), drop = tight.length < pages.length ? pages : tight;
+      drop.forEach((x) => x.remove());
+      if (drop === pages) pages = tight;
+    }
+    all.push(...pages);
   }
-  return pages;
+  return all;
 }
 
 /** 本文の行番号（5行ごと）。 */

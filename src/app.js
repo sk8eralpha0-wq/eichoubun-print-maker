@@ -14,7 +14,7 @@ const store = {
 };
 const PRESETS = [
   { id: 'basic', label: '基礎', note: '記号と短い答えが中心', counts: { f: 2, v: 4, o: 1, r: 1, t: 0, tf: 4, mc: 2, qa: 0, desc: 0 } },
-  { id: 'standard', label: '標準', note: 'いろいろな形式を少しずつ', counts: { f: 2, v: 4, o: 2, r: 2, t: 1, tf: 4, mc: 2, qa: 2, desc: 1 } },
+  { id: 'standard', label: '標準', note: 'いろいろな形式を少しずつ', counts: { f: 2, v: 4, o: 2, r: 1, t: 1, tf: 4, mc: 2, qa: 2, desc: 1 } },
   { id: 'exam', label: '入試対策', note: '書いて答える問題を多めに', counts: { f: 3, v: 0, o: 2, r: 2, t: 2, tf: 4, mc: 3, qa: 3, desc: 3 } },
 ];
 const SECTIONS = [
@@ -29,7 +29,7 @@ const saved = store.get('settings', {});
 const set = { ...DEFAULTS, ...saved, sections: { ...DEFAULTS.sections, ...saved.sections }, counts: { ...DEFAULTS.counts, ...saved.counts } };
 
 const newSeed = () => 100001 + Math.floor(Math.random() * 899999);
-const st = { view: 'library', tab: 'pick', grade: 0, passage: null, seed: newSeed(), picks: {}, gpicks: [], seen: new Set(), draft: null, pages: [], built: null };
+const st = { view: 'library', tab: 'pick', grade: 1, passage: null, seed: newSeed(), picks: {}, gpicks: [], seen: new Set(), draft: null, pages: [], built: null };
 let customs = store.get('customs', []);
 let history = store.get('history', []);
 let edits = store.get('word-edits', {});   // { 長文ID: { off: [語], ja: { 語: 意味 } } }
@@ -119,12 +119,15 @@ const chips = (list) => list.map((u) => `<span class="chip">${esc(unit(u)?.title
 const selected = (id) => st.passage?.id === id;
 
 function libraryView() {
-  const list = PASSAGES.filter((p) => !st.grade || p.grade === st.grade);
-  return `<h1>内蔵の長文から作る</h1><p class="lead">長文を1つ選ぶと、単語・文法の準備から解答までのプリントができます。</p>
-    <div class="seg" role="group" aria-label="学年">${[[0, '全学年'], [1, '中1'], [2, '中2'], [3, '中3']].map(([g, l]) => `<button type="button" data-grade="${g}" aria-pressed="${st.grade === g}">${l}</button>`).join('')}</div>
-    <div class="cards">${list.map((p) => { const o = openPassage(p); return `<button type="button" class="card${selected(p.id) ? ' on' : ''}" data-choose="${p.id}" aria-pressed="${selected(p.id)}">
-      <span class="card-top"><b class="g g${p.grade}">中${p.grade}</b><span>${esc(p.genre)}・${o.wordCount}語</span></span>
-      <strong class="en">${esc(p.title)}</strong><span class="card-ja">${esc(p.ja)}</span><span class="chips">${chips(p.units)}</span></button>`; }).join('')}</div>`;
+  const printed = new Set(history.map((h) => h.pid));
+  const units = grammar.units.filter((u) => u.grade === st.grade);
+  const card = (p, n) => `<button type="button" class="card${selected(p.id) ? ' on' : ''}" data-choose="${p.id}" aria-pressed="${selected(p.id)}">
+      <span class="card-top"><b class="g g${p.grade}">${n + 1}</b><span>${esc(p.genre)}・${openPassage(p).wordCount}語</span>${printed.has(p.id) ? '<span class="done">印刷ずみ</span>' : ''}</span>
+      <strong class="en">${esc(p.title)}</strong><span class="card-ja">${esc(p.ja)}</span></button>`;
+  return `<h1>内蔵の長文から作る</h1><p class="lead">単元の文法を習い終えたら、その単元の長文を練習します。どの長文も、その単元までに習う文法で書いてあります。</p>
+    <div class="unit-bar"><div class="seg" role="group" aria-label="学年">${[1, 2, 3].map((g) => `<button type="button" data-grade="${g}" aria-pressed="${st.grade === g}">中${g}</button>`).join('')}</div>
+    <label>単元へ移動<select data-jump><option value="">選ぶ</option>${units.map((u, i) => `<option value="${u.id}">${i + 1}. ${esc(u.title)}</option>`).join('')}</select></label></div>
+    ${units.map((u, i) => { const list = PASSAGES.filter((p) => p.unit === u.id); return `<section class="unit" id="unit-${u.id}"><h2><b>${i + 1}</b>${esc(u.title)}<small>${list.length}本</small></h2><div class="cards">${list.map(card).join('')}</div></section>`; }).join('')}`;
 }
 
 const blankDraft = () => ({ id: '', title: '', grade: 2, en: '', ja: '', questions: '', units: [] });
@@ -273,7 +276,8 @@ function questionAction(act, { kind, key }) {
 }
 root.addEventListener('change', (ev) => {
   const { target: t } = ev, d = t.dataset;
-  if (d.section) { set.sections[d.section] = t.checked; update(); }
+  if ('jump' in d) document.getElementById(`unit-${t.value}`)?.scrollIntoView();
+  else if (d.section) { set.sections[d.section] = t.checked; update(); }
   else if (d.flag) { set[d.flag] = t.checked; update(); }
   else if (d.word || d.mean) {
     const e = (edits[st.passage.id] ??= { off: [], ja: {} });
