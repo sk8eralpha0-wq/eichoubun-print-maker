@@ -1,0 +1,75 @@
+/* 用紙。画面のプレビュー・高さの計測・印刷で同じ見た目を使う。 */
+.sheet{--fs:10.5pt;--en:11.5pt;box-sizing:border-box;width:210mm;height:297mm;padding:13mm 15mm 9mm 17mm;background:#fff;color:#111;font:var(--fs)/1.6 "Hiragino Sans","Yu Gothic",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.paper-B5 .sheet{width:182mm;height:257mm;padding:11mm 12mm 8mm 14mm}
+.size-s .sheet{--fs:9.5pt;--en:10.5pt}.size-l .sheet{--fs:12pt;--en:13.5pt}
+.sheet *{box-sizing:border-box}
+.sheet p,.sheet h2,.sheet h3,.sheet h4,.sheet ul,.sheet ol,.sheet dl,.sheet dd{margin:0;padding:0}
+.sheet .en{font-family:"Times New Roman",Times,serif;font-size:var(--en)}
+.sheet .nb{white-space:nowrap}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:1.6px solid #111;padding-bottom:2mm;margin-bottom:4mm}
+.sheet-head{min-height:14mm}.sheet-head.small{min-height:0}.sheet-head small{font-size:8pt;color:#444}.sheet-head h2{font-size:15pt;line-height:1.25}
+.sheet-head.small h2{font-size:10pt}.sheet-head.small small{display:none}
+.sheet-head dl{display:flex;gap:4mm;font-size:8.5pt;white-space:nowrap}
+.sheet-head dl>div{display:flex;align-items:flex-end;gap:1.5mm}.sheet-head dd{border-bottom:1px solid #111;height:7mm;display:flex;align-items:flex-end}
+.sheet-head .nm dd{width:36mm}.sheet-head .sc{width:20mm;justify-content:flex-end}
+.paper-B5 .sheet-head .nm dd{width:28mm}
+.sheet-body{flex:1;min-height:0;overflow:hidden;position:relative}
+.sheet-foot{display:flex;justify-content:space-between;font-size:7.5pt;color:#555;padding-top:2mm}
+.sheet .part{display:flex;align-items:center;gap:2.5mm;font-size:12pt;margin-bottom:3mm;padding-top:1mm}
+.sheet .part>b{background:#111;color:#fff;border-radius:1mm;min-width:6mm;text-align:center;font-size:9.5pt;line-height:6mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .part>span{white-space:nowrap}.sheet .part small{font-size:8.5pt;font-weight:400;color:#333;line-height:1.4}
+.sheet .part:not(:first-child){margin-top:5mm}
+/* 本文 */
+.sheet .passage{font-family:"Times New Roman",Times,serif;font-size:calc(var(--en) + .8pt);line-height:2;text-indent:1.4em;padding-right:8mm;position:relative}
+.sheet .passage.cont{text-indent:0}.sheet .passage.plain{padding-right:0;line-height:1.7}
+.sheet .passage *{line-height:1}
+.passage u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;line-height:inherit!important}
+.passage .mk{font:700 .68em/1 "Hiragino Sans",sans-serif;vertical-align:.55em;margin-right:.1em}
+.passage .mk-in{font:700 .82em/1 "Hiragino Sans",sans-serif;margin-right:.25em}
+.passage .blank{white-space:nowrap}
+.passage .blank b{font:700 .82em/1 "Hiragino Sans",sans-serif;padding:0 1.6em}
+.passage .ln{position:absolute;right:0;font:8pt/1 sans-serif!important;color:#444;text-indent:0;display:flex;align-items:center}
+.sheet .notes{margin:3mm 0 0;padding:2mm 3mm;border:1px solid #888;border-radius:1mm;font-size:.88em;line-height:1.8}.notes .nb{display:inline-block}.sheet .notes .en{font-size:1.08em}
+/* 設問 */
+.sheet .q{margin-top:5mm;position:relative}.sheet .q.next{margin-top:2.6mm}
+.sheet .ask{display:flex;gap:2.5mm;font-weight:600;margin-bottom:2mm;line-height:1.5}.sheet .ask b{white-space:nowrap}
+.sheet .row{display:flex;gap:2.5mm;align-items:flex-start;padding-left:3mm;position:relative}.sheet .row>b{min-width:6mm;font-weight:600}
+.sheet .grow{flex:1;min-width:0}
+.sheet .line{display:inline-block;border-bottom:1px solid #333;height:7.5mm;flex:1}.sheet .line.full{display:block;height:8.5mm}
+.sheet .r-line{display:flex;align-items:flex-end;gap:2mm}.sheet .r-line i{font-style:normal}
+.sheet .slots{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5mm 9mm;padding-left:3mm}.sheet .slot{display:flex;align-items:flex-end;gap:2mm;position:relative}
+.sheet .bankbox{border:1px solid #333;border-radius:1mm;padding:1.2mm 4mm;margin:0 0 2mm 3mm;display:inline-block}
+.sheet .bank i{font-style:normal;color:#666}.sheet .hint{display:block}
+.sheet .ox{flex:none;width:15mm;height:7mm;border:1px solid #333;border-radius:1mm}
+.sheet .opts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}.sheet .opts.one{grid-template-columns:1fr}.sheet .opts li{display:flex;gap:2mm}.sheet .opts b{font-weight:400}
+.sheet .gap{display:inline-block;width:7em}.sheet .g-en{line-height:1.9}
+/* 単語 */
+.sheet .words{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}
+.sheet .word{display:grid;grid-template-columns:5mm 4mm minmax(0,1fr) minmax(0,1.25fr);gap:1.5mm;align-items:center;border-bottom:1px solid #999;min-height:9.6mm;padding:.8mm 0}
+.sheet .words.first .word{border-top:1px solid #999}.sheet .word.empty{border:0!important}
+.sheet .word i{font:8pt sans-serif;color:#555;text-align:right}.sheet .chk{width:3.4mm;height:3.4mm;border:1px solid #555;border-radius:.6mm}
+.sheet .w-en{line-height:1.2;overflow-wrap:break-word}.sheet .w-ja{font-size:.86em;line-height:1.35}
+/* 訳・解答 */
+.sheet .pair{display:grid;grid-template-columns:6mm 1.1fr 1fr;gap:3mm;border-bottom:1px solid #ccc;padding:1.3mm 0;line-height:1.5}.sheet .pair.top{margin-top:3mm;border-top:1px solid #ccc}.sheet .pair i{font:8pt/2 sans-serif;color:#666;text-align:right}
+.sheet .full-ja{margin-top:3mm;line-height:1.8}
+.sheet .ans{display:grid;grid-template-columns:27mm 1fr;gap:3mm;padding:1.6mm 0;border-bottom:1px solid #ccc;line-height:1.5}.sheet .ans h4{font-size:1em}.sheet .ans h4 small{display:block;font-weight:400;font-size:.78em;line-height:1.3}
+.sheet .ans ul{list-style:none}.sheet .ans li{display:flex;gap:2mm}.sheet .ans li>b{min-width:7mm;font-weight:600}.sheet .ans.wide ul{display:flex;flex-wrap:wrap;gap:0 7mm}.sheet .ans.gram{display:block;padding:1mm 0}
+.sheet .ans span small{margin-left:2mm;font-size:.84em;color:#333}.sheet .ans .big{margin-right:2mm}.sheet .ans em{font-style:normal;color:#555}
+/* 問題ごとの操作（画面だけ） */
+.q-tools{display:none}
+@media screen{
+  .frame .q-tools{position:absolute;right:0;top:50%;transform:translateY(-50%);gap:4px;z-index:2}
+  .frame .row:hover .q-tools,.frame .slot:hover .q-tools,.frame .row:focus-within .q-tools,.frame .slot:focus-within .q-tools{display:flex}
+  .frame .row:hover,.frame .slot:hover{background:#f1f8d4}
+  .q-tools button{font:600 12px/1 "Hiragino Sans",sans-serif;color:#fff;background:#0c7a52;border:0;border-radius:6px;padding:8px 10px;cursor:pointer}.q-tools button+button{background:#4d5a6e}
+}
+#measure{position:absolute;left:-10000px;top:0;visibility:hidden}
+#print-root{display:none}
+@media print{
+  body{background:#fff!important;margin:0}
+  #app,#toast,#measure{display:none!important}
+  #print-root{display:block}
+  #print-root .sheet{break-after:page;break-inside:avoid}#print-root .sheet:last-child{break-after:auto}
+}
+
+.sheet .words.list .word{min-height:7.8mm}
