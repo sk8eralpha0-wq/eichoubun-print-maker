@@ -116,7 +116,9 @@ function answerText(type, i) {
   if (type === 'mc') return `<b class="big">${i.answer}</b>${hasJa(i.options[0]) ? esc(i.options[0]) : en(i.options[0])}`;
   return i.a ? (hasJa(i.a) ? esc(i.a) : en(i.a)) : none;
 }
-export function answerBlocks({ groups, words, wordTest, items }) {
+/** 丸つけのあとに、スキルごとの正解数を書く表。 */
+const skillBlock = (rows) => block(`<div class="skills"><b>読解スキル別の正解数</b><ul>${rows.map((r) => `<li><span>${r.label}<small>${r.items.join('・')}</small></span><i>／${r.count}</i></li>`).join('')}</ul></div>`);
+export function answerBlocks({ groups, words, wordTest, items, skills = [] }) {
   const out = [];
   if (groups.length) out.push(head('答', '読解問題'));
   for (const g of groups) {
@@ -124,6 +126,7 @@ export function answerBlocks({ groups, words, wordTest, items }) {
     const li = g.items.map((i) => `<li><b>${i.mark}</b><span>${answerText(g.type, i)}</span></li>`).join('');
     out.push(block(`<div class="ans${inlineRow ? ' wide' : ''}"><h4>問${g.no}<small>${typeLabel(g.type)}</small></h4><ul>${li}</ul></div>`));
   }
+  if (skills.length) out.push(skillBlock(skills));
   if (items.length) {
     out.push(head('答', '文法の準備'));
     items.forEach((q, n) => out.push(block(`<div class="ans gram"><ul><li><b>(${n + 1})</b><span>${en(q.type === 'reorder' ? q.answers[0] : q.answers.slice(0, 3).join(' / '))}${q.type === 'reorder' ? '' : `　<small class="en">${esc(q.en)}</small>`}<small>${esc(q.note)}</small></span></li></ul></div>`)));

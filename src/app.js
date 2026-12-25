@@ -1,6 +1,7 @@
 // 画面。左＝作り方、中央＝選ぶ・プリントを見る、右＝プリントの設定。
 import { PASSAGES } from '../data/passages.js';
 import { MAX_COUNT, TYPES, TYPE_IDS, buildQuestions, fillPicks, grammarItems, mcLanguage, pickGrammar, swapGrammar, swapPick } from './core/build.js';
+import { CONTENT, SKILLS, skillCount, skillOf, skillRows } from './core/skills.js';
 import { openCustom, openPassage } from './core/passage.js';
 import { chooseVocab, createVocab } from './core/vocab.js';
 import { answerBlocks, esc, grammarBlocks, head, passageBlocks, questionBlocks, timerBlock, translationBlocks, vocabBlocks } from './core/sheets.js';
@@ -32,7 +33,7 @@ const SPACES = [
   ['normal', '標準', '準備・読解・訳・解答を分けて、読みやすくのせます'],
   ['write', '書き込み', '長文読解のページだけ、本文の行間と解答の線を広くします（枚数は増えます）'],
 ];
-const DEFAULTS = { sections: { vocab: true, grammar: true, reading: true, translation: true, answer: true }, vocabCount: 20, vocabMode: 'list', grammarCount: 6, counts: { ...PRESETS.find((x) => x.id === 'standard').counts }, paper: 'A4', size: 'm', lineNo: true, notes: true, timer: false, space: 'normal' };
+const DEFAULTS = { sections: { vocab: true, grammar: true, reading: true, translation: true, answer: true }, vocabCount: 20, vocabMode: 'list', grammarCount: 6, counts: { ...PRESETS.find((x) => x.id === 'standard').counts }, paper: 'A4', size: 'm', lineNo: true, notes: true, timer: false, space: 'normal', focus: '', skills: false };
 const saved = store.get('settings', {});
 const set = { ...DEFAULTS, ...saved, sections: { ...DEFAULTS.sections, ...saved.sections }, counts: { ...DEFAULTS.counts, ...saved.counts } };
 
@@ -52,7 +53,7 @@ const load = (id) => { const c = customs.find((x) => x.id === id); if (c) return
 // ---- プリントを組み立てる ----
 function refill() {
   if (!st.passage) return;
-  st.picks = fillPicks(st.passage, set.counts, st.seed, st.picks);
+  st.picks = fillPicks(st.passage, set.counts, st.seed, st.picks, set.focus);
   st.gpicks = pickGrammar(grammar, st.passage.units.filter(unit), set.grammarCount, st.seed, st.gpicks);
   [...Object.values(st.picks).flat(), ...st.gpicks].forEach((k) => st.seen.add(k));
 }
@@ -96,7 +97,7 @@ function layout() {
     head('読', esc(p.title), q.total ? '次の英文を読んで、あとの問いに答えなさい' : '次の英文を読みましょう'),
     ...(set.timer ? timerBlock(p.wordCount) : []), ...passageBlocks(p, q.inline, set.notes ? notesOf(p, w, q.inline) : []), ...questionBlocks(q.groups)] });
   if (on.translation) secs.push({ kind: 'translation', group: 'a', sub, title: '本文と全訳', blocks: [head('訳', esc(p.title), esc(p.ja)), ...translationBlocks(p)] });
-  if (on.answer) { const blocks = answerBlocks({ groups: on.reading ? q.groups : [], items: on.grammar ? items : [], words: on.vocab ? w.chosen : [], wordTest: set.vocabMode === 'test' }); if (blocks.length) secs.push({ kind: 'answer', group: 'a', sub, title: '解答', blocks }); }
+  if (on.answer) { const blocks = answerBlocks({ groups: on.reading ? q.groups : [], items: on.grammar ? items : [], words: on.vocab ? w.chosen : [], wordTest: set.vocabMode === 'test', skills: on.reading && set.skills ? skillRows(p, q.groups) : [] }); if (blocks.length) secs.push({ kind: 'answer', group: 'a', sub, title: '解答', blocks }); }
   st.pages = paginate(host, set.space === 'save' ? joined(secs) : secs, { paper: set.paper, size: set.size, space: set.space, footer: `${esc(p.title)}　No.${st.seed}` });
   st.pages.forEach((s, i) => { $('.pg', s).textContent = `${i + 1} / ${st.pages.length}`; });
   if (set.lineNo) numberLines(st.pages);
@@ -153,14 +154,18 @@ function peek(id) {
 
 function libraryView() {
   const printed = new Set(history.map((h) => h.pid));
-  const units = grammar.units.filter((u) => u.grade === st.grade);
+  const focus = SKILLS.find((s) => s.id === set.focus), hits = (raw) => !focus || skillCount(openPassage(raw), focus.id);
+  const units = grammar.units.filter((u) => u.grade === st.grade && PASSAGES.some((p) => p.unit === u.id && hits(p)));
+  const no = (id) => grammar.units.filter((u) => u.grade === st.grade).findIndex((u) => u.id === id) + 1;
   const card = (raw, n) => { const p = openPassage(raw); return `<div class="card wrap${selected(p.id) ? ' on' : ''}"><button type="button" class="card-main" data-choose="${p.id}" aria-pressed="${selected(p.id)}">
-      <span class="card-top"><b class="g g${p.grade}">${n + 1}</b><span>${esc(p.genre)}・${p.wordCount}語・1文平均${perSentence(p)}語</span>${printed.has(p.id) ? '<span class="done">印刷ずみ</span>' : ''}</span>
+      <span class="card-top"><b class="g g${p.grade}">${n + 1}</b><span>${esc(p.genre)}・${p.wordCount}語・1文平均${perSentence(p)}語${focus ? `・${focus.label}${skillCount(p, focus.id)}問` : ''}</span>${printed.has(p.id) ? '<span class="done">印刷ずみ</span>' : ''}</span>
       <strong class="en">${esc(p.title)}</strong><span class="card-ja">${esc(p.ja)}</span></button><div class="card-foot"><button type="button" class="link" data-peek="${p.id}" aria-label="${esc(p.title)}の本文を見る">本文を見る</button></div></div>`; };
   return `<h1>内蔵の長文から作る</h1><p class="lead">単元の文法を習い終えたら、その単元の長文を練習します。どの長文も、その単元までに習う文法で書いてあります。</p>
     <div class="unit-bar"><div class="seg" role="group" aria-label="学年">${[1, 2, 3].map((g) => `<button type="button" data-grade="${g}" aria-pressed="${st.grade === g}">中${g}</button>`).join('')}</div>
-    <label>単元へ移動<select data-jump><option value="">選ぶ</option>${units.map((u, i) => `<option value="${u.id}">${i + 1}. ${esc(u.title)}</option>`).join('')}</select></label></div>
-    ${units.map((u, i) => { const list = PASSAGES.filter((p) => p.unit === u.id); return `<section class="unit" id="unit-${u.id}"><h2><b>${i + 1}</b>${esc(u.title)}<small>${list.length}本</small></h2><div class="cards">${list.map(card).join('')}</div></section>`; }).join('')}`;
+    <label>単元へ移動<select data-jump><option value="">選ぶ</option>${units.map((u) => `<option value="${u.id}">${no(u.id)}. ${esc(u.title)}</option>`).join('')}</select></label>
+    <label>重点スキル<select data-focus><option value="">決めない</option>${SKILLS.filter((s) => s.id !== 'form' && s.id !== 'info' && s.id !== 'ref').map((s) => `<option value="${s.id}"${set.focus === s.id ? ' selected' : ''}>${s.label}</option>`).join('')}</select></label></div>
+    ${focus ? `<p class="focus-note"><b>${focus.label}</b>：${focus.note}。この設問がある長文だけを出し、先に選んで出題します。</p>` : ''}
+    ${units.map((u) => { const list = PASSAGES.filter((p) => p.unit === u.id).map((p, n) => [p, n]).filter(([p]) => hits(p)); return `<section class="unit" id="unit-${u.id}"><h2><b>${no(u.id)}</b>${esc(u.title)}<small>${list.length}本</small></h2><div class="cards">${list.map(([p, n]) => card(p, n)).join('')}</div></section>`; }).join('')}`;
 }
 
 const blankDraft = () => ({ id: '', title: '', grade: 2, en: '', ja: '', questions: '', units: [] });
@@ -188,12 +193,22 @@ function historyView() {
   return `<h1>作ったプリント</h1><p class="lead">印刷したプリントの記録です。同じ問題・同じ並びで開けます（このブラウザーに100件まで）。</p>
     ${history.length ? `<ul class="log">${history.map((h, i) => `<li><div><strong class="en">${esc(h.title)}</strong><small>${esc(h.at)}・No.${esc(h.seed)}</small></div><button type="button" class="btn small" data-reopen="${i}">同じプリントを開く</button><button type="button" class="link danger" data-forget="${i}">消す</button></li>`).join('')}</ul>` : '<p class="empty">まだありません。印刷すると、ここに残ります。</p>'}`;
 }
+/** 重点スキルの設問が、設定した問題数では出ていないとき（または長文にないとき）に知らせる。 */
+function focusNote() {
+  const s = SKILLS.find((x) => x.id === set.focus), p = st.passage;
+  if (!s) return '';
+  const all = Object.values(p.pool).flat().filter((c) => skillOf(p, c) === s.id), out = all.filter((c) => !st.picks[c.type].includes(c.key));
+  if (!all.length) return `<p class="focus-note">この長文には「${s.label}」の設問がありません。</p>`;
+  const types = [...new Set(out.map((c) => TYPES.find((t) => t.id === c.type).label))];
+  return `<p class="focus-note">重点「<b>${s.label}</b>」の設問：${all.length - out.length}問を出題中${out.length ? `。あと${out.length}問は、くわしい設定の「${types.join('」「')}」をふやすと出せます` : ''}</p>`;
+}
 function paperView() {
   const { w } = st.built, p = st.passage, chosen = new Set(w.chosen.map((x) => x.en));
   return `<div class="paper-bar"><div><h1 class="en">${esc(p.title)}</h1><p class="lead">問題にカーソルを合わせる（スマホはタップする）と「替える」「外す」が出ます。</p></div><button type="button" class="btn" data-do="reseed">問題をすべて替える</button></div>
     <details class="words-edit"${st.wordsOpen ? ' open' : ''}><summary>単語の意味を直す・外す<small>${w.found.length}語${w.unknown.length ? `（ほかに意味が登録されていない語 ${w.unknown.length}）` : ''}</small></summary>
       <p class="tip">意味は単語データから自動で付けています。本文での意味とちがうときは、ここで直してください。「出題中」はいまのプリントにのっている語です。</p>
       <div class="word-rows">${[...w.found, ...w.unknown.map((u) => ({ ...u, ja: '', none: true }))].map((x) => `<div class="word-row${w.off.has(x.en) ? ' off' : ''}"><label><input type="checkbox" data-word="${esc(x.en)}"${w.off.has(x.en) ? '' : ' checked'}${x.none ? ' disabled' : ''}><span class="en">${esc(x.en)}</span></label><input data-mean="${esc(x.en)}" value="${esc(x.ja.replace(/\n/g, ' '))}" aria-label="${esc(x.en)}の意味"${x.none ? ' placeholder="意味を入れると単語に加わります"' : ''}>${chosen.has(x.en) ? '<small>出題中</small>' : '<small></small>'}</div>`).join('')}</div></details>
+    ${focusNote()}
     ${p.custom ? '<p class="tip check-note">この英文の「語形変化・空所補充・並べかえ・和訳」は自動で作っています。並べかえなどは別の答えも成り立つことがあるので、印刷の前に確かめて、合わない問題は「替える」「外す」で直してください。</p>' : ''}
     <div class="pages"></div>`;
 }
@@ -232,7 +247,7 @@ function sideView() {
   const nWords = p ? st.built.w.chosen.length : 0, nGram = p ? st.built.items.length : 0;
   return `<div class="side-scroll"><h2>プリントの設定</h2>
     <section><h3>目的</h3><div class="purpose" role="group" aria-label="目的">${PRESETS.map((x) => `<button type="button" data-preset="${x.id}" aria-pressed="${preset === x}">${x.label}</button>`).join('')}</div><p class="tip">${preset?.note ?? '問題の数を自分で決めています'}</p></section>
-    <section><h3>入れるもの</h3>${SECTIONS.map(([id, l, n]) => `<label class="check"><input type="checkbox" data-section="${id}"${set.sections[id] ? ' checked' : ''}><span>${l}<small>${n}</small></span></label>`).join('')}</section>
+    <section><h3>入れるもの</h3>${SECTIONS.map(([id, l, n]) => `<label class="check"><input type="checkbox" data-section="${id}"${set.sections[id] ? ' checked' : ''}><span>${l}<small>${n}</small></span></label>`).join('')}<label class="check"><input type="checkbox" data-flag="skills"${set.skills ? ' checked' : ''}><span>読解スキル別の正解数<small>解答のページに、苦手を見つける表を足す</small></span></label></section>
     <section><h3>用紙</h3>${seg('paper', set.paper, [['A4', 'A4'], ['B5', 'B5']])}<h4>紙の使い方</h4>${seg('space', set.space, SPACES.map(([v, l]) => [v, l]))}<p class="tip">${SPACES.find(([v]) => v === set.space)[2]}</p></section>
     <details class="more"${set.more ? ' open' : ''}><summary>くわしい設定</summary>
     <section><h4>本文の中の問題</h4>${rows('本文の中の問題')}<h4>内容を読み取る問題</h4>${rows('内容を読み取る問題')}</section>
@@ -322,6 +337,7 @@ function questionAction(act, { kind, key }) {
 root.addEventListener('change', (ev) => {
   const { target: t } = ev, d = t.dataset;
   if ('jump' in d) document.getElementById(`unit-${t.value}`)?.scrollIntoView();
+  else if ('focus' in d) { set.focus = t.value; CONTENT.forEach((k) => { delete st.picks[k]; }); update(); $('[data-focus]').focus(); }
   else if (d.section) { set.sections[d.section] = t.checked; update(); }
   else if (d.flag) { set[d.flag] = t.checked; update(); }
   else if (d.word || d.mean) {
@@ -365,7 +381,7 @@ function removeCustom(id) {
 }
 function reopen(h) {
   if (!load(h.pid)) return toast('この英文は削除されています');
-  Object.assign(set, { timer: false, space: 'normal' }, structuredClone(h.set), { more: set.more });
+  Object.assign(set, { timer: false, space: 'normal', focus: '', skills: false }, structuredClone(h.set), { more: set.more });
   store.set('settings', set);
   choose(h.pid, { seed: h.seed, picks: h.picks, gpicks: h.gpicks, oldOrder: !h.mc });
   st.tab = 'paper';

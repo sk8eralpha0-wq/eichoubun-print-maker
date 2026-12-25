@@ -1,4 +1,5 @@
 // 設問・文法問題を選ぶ。選んだものは key の配列（picks）で持ち、同じ番号なら同じプリントになる。
+import { CONTENT, skillOf } from './skills.js';
 import { random, scramble, shuffle } from './random.js';
 
 export const TYPES = [
@@ -34,22 +35,25 @@ function free(passage, picks, type, cand) {
  * counts に合わせて picks を増減する。すでに選んだ問題は残す。
  * 1文1問なので、取り合いで数が足りなくなることがある。そのときは並びを変えて選び直し、いちばん多くそろう組を使う。
  */
-export function fillPicks(passage, counts, seed, picks = {}) {
+export function fillPicks(passage, counts, seed, picks = {}, focus = '') {
   const size = (p) => TYPE_IDS.reduce((n, t) => n + p[t].length, 0);
   const goal = TYPE_IDS.reduce((n, t) => n + Math.min(counts[t] ?? 0, passage.pool[t].length), 0);
   let best = null;
   for (let i = 0; i < 80; i += 1) {
-    const p = fillOnce(passage, counts, i ? `${seed}~${i}` : seed, picks);
+    const p = fillOnce(passage, counts, i ? `${seed}~${i}` : seed, picks, focus);
     if (!best || size(p) > size(best)) best = p;
     if (size(best) >= goal) break;
   }
   return best;
 }
-function fillOnce(passage, counts, seed, picks) {
+function fillOnce(passage, counts, seed, picks, focus) {
   const next = {};
   for (const t of TYPE_IDS) next[t] = (picks[t] ?? []).filter((k) => passage.pool[t].some((c) => c.key === k)).slice(0, counts[t] ?? 0);
   for (const t of [...INLINE, ...TYPE_IDS.filter((x) => !isInline(x))]) {
-    for (const cand of shuffle(passage.pool[t], random(`${passage.id}|${seed}|${t}`))) {
+    const cands = shuffle(passage.pool[t], random(`${passage.id}|${seed}|${t}`));
+    // 重点スキルがあるときは、内容の問題をそのスキルから先に取る
+    if (focus && CONTENT.includes(t)) cands.sort((a, b) => (skillOf(passage, b) === focus) - (skillOf(passage, a) === focus));
+    for (const cand of cands) {
       if (next[t].length >= (counts[t] ?? 0)) break;
       if (free(passage, next, t, cand)) next[t].push(cand.key);
     }
