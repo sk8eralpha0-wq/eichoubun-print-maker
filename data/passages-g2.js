@@ -30,6 +30,7 @@ Mr. Shibata heard it from his bed and smiled. :: 柴田さんはベッドでそ�
 Q When did Aki and her friends go up the tower? :: They went up the tower on Sunday morning.
 Q Did the clock stop after Mr. Shibata's accident? :: Yes, it did.
 J 時計が止まったあと、町にはどのような困ったことが起こりましたか。1つ書きなさい。 :: （例）パン屋がおそく開いた。／多くの生徒がバスに乗れなかった。
+J 日曜日の正午にかねの音を聞いて、柴田さんがほほえんだのは、なぜだと考えられますか。 :: 時計がまた動き出したとわかり、うれしかったから。 :: the bell rang over the town again
 ! tower=塔; machine=機械; icy=こおった; oil=油; cloth=布; accident=事故
 ~ step=階段の段; miss=休む
 
@@ -117,6 +118,7 @@ He {v:used} only the weight of a coin. :: 使ったのは、硬貨の重さだ�
 Q What did Hero's machine sell? :: It sold holy water.
 Q Did Hero use electricity? :: No, he did not.
 J ヘロンの機械は、何の力を利用して動きましたか。 :: 硬貨の重さ。
+J ヘロンがこの機械を作ったのは、何のためだと考えられますか。 :: お金をはらった分だけ、水が出るようにするため。 :: they did not pay much money
 ! vending machine=自動販売機; holy water=聖水; temple=寺院; coin=硬貨; weight=重さ; drop off=〜から落ちる; electricity=電気
 ~ go down=-; plate=皿
 
@@ -150,6 +152,7 @@ After the game, my sister's face was red, and her smile was big. :: 試合のあ
 Q Was Chika fast? :: No, she was not.
 Q Who was the goalkeeper? :: Chika was.
 J 監督は、なぜチカに「声を使いなさい」と言ったのですか。 :: ゴールキーパーの場所からはグラウンド全体が見え、チームの目の役目をするから。
+J 試合のあと、チカの顔が赤く、大きな笑顔だったのは、なぜだと考えられますか。 :: （例）チームのために声を出すことができて、うれしかったから。 :: use your voice / her smile was big
 ! shy=内気な; terrible=ひどい; teammate=チームの仲間; whole=全体の; field=グラウンド
 ~ sharp=鋭い
 
@@ -180,6 +183,7 @@ He gave a small fish to every cat. :: 彼はどのねこにも小さな魚をや
 Q Was the writer on the island last weekend? :: Yes, the writer was.
 Q What did the fisherman give to the cats? :: He gave (small) fish to them.
 J 昔、島の人々にとって、ねこが「英雄」だったのはなぜですか。 :: カイコを食べるネズミをつかまえてくれたから。
+J 夕方、ねこたちが列を作っていたのは、なぜだと考えられますか。 :: 漁師が魚をくれることを知っていたから。 :: He gave a small fish to every cat.
 ! fisherman=漁師; silk=絹; silkworm=カイコ; mice=mouse（ネズミ）の複数形; enemy=敵
 
 # 3 :: Letters from the Moon Team :: 月をめざした人々 :: 歴史 :: g2-u01
@@ -208,6 +212,7 @@ Not every hero is on TV. :: すべての英雄がテレビに映るわけでは�
 Q When were the two men on the moon? :: They were on the moon in July 1969.
 Q Was Collins on TV with the two men? :: No, he was not.
 J 筆者は最後の文で、どのようなことを伝えたいのですか。 :: 目立たないところで大切な仕事をしている人も英雄だということ。
+J もしコリンズの宇宙船がこわれていたら、月の上の2人はどうなっていたと考えられますか。 :: 地球に帰ることができなかった。 :: The ship was their only way home.
 ! spaceship=宇宙船; silent=音のしない; billion=10億; lonely=さびしい; hero=英雄; whole=全体の
 ~ radio=無線; way=手段
 
@@ -238,6 +243,7 @@ All of them had small {v:letters} for the principal. :: そのどれもが、校
 Q Where was the principal? :: He was behind the snowman.
 Q What color was the snowman's scarf? :: It was red.
 J 校長先生が少しさびしかったのは、なぜですか。 :: 雪があるのに、だれも外で遊んでいなかったから。
+J 生徒たちが雪だるまに手紙をつけたのは、なぜだと考えられますか。 :: 校長先生を喜ばせたい（元気づけたい）と思ったから。 :: I was a little sad / All of them had small letters for the principal.
 ! gate=門; scarf=マフラー; scream=悲鳴をあげる; principal=校長先生; nobody=だれも〜ない
 ~ low=低い
 
@@ -276,6 +282,7 @@ Ms. Hayashi: Now, open your notebooks and {v:write} down one safe place in your 
 Q Where was Taiga at seven last night? :: He was in the park.
 Q Was Shun singing in the bath? :: Yes, he was.
 J 林先生は最後に、生徒に何をするように言いましたか。 :: 家の中の安全な場所を1つ、ノートに書くこと。
+J シュンに、お母さんは何を伝えようとしていたと考えられますか。 :: （例）地震だから気をつけなさいということ。 :: I did not hear my mother's voice
 ! earthquake=地震; chopsticks=はし; action=行動; ground=地面; suddenly=突然
 
 # 2 :: The Orange Glove :: オレンジ色の手袋 :: 物語 :: g2-u02
@@ -306,6 +313,7 @@ The sign was empty, but {o:we were not strangers_now}. :: 標識には何もな�
 Q What was the writer waiting for? :: The writer was waiting for the bus.
 Q Was the girl wearing two gloves? :: No, she was not.
 J 手袋がきっかけで、バス停の人たちはどう変わりましたか。 :: 知らない者同士だったのが、話したり笑い合ったりするようになった。
+J 手袋に紙のぼうしや目をつけた人たちは、どのような気持ちだったと考えられますか。 :: （例）持ち主に見つけてほしい、バス停の人を楽しませたいという気持ち。 :: People at the bus stop were smiling.
 ! glove=手袋; bench=ベンチ; sign=標識; stranger=知らない人; empty=空の
 ~ hard=激しく
 
@@ -365,6 +373,7 @@ Many people stopped and {v:looked} at them. :: 多くの人が立ち止まって
 Q What did the nurse have in her hand? :: She had a sandwich.
 Q Were the two boys using one umbrella? :: Yes, they were.
 J 料理人は写真を見て、つかれていた日のどのようなことに気づきましたか。 :: 自分の顔に日が当たっていたこと。
+J ケンの写真の2人の男の子は、どのような関係だと考えられますか。 :: （例）けんかをしているようでも、本当は仲がよい。 :: they were sharing one umbrella
 ! project=企画; customer=客; nurse=看護師; share=いっしょに使う; each other=おたがいに
 ~ close=閉じる
 
@@ -395,6 +404,7 @@ There was a sign in every place before, but now there is a rule in everyone's {v
 Q Were there many accidents before? :: Yes, there were.
 Q Are there any white lines between the cars and the people? :: No, there are not.
 J 信号がないのに事故が少ないのは、なぜですか。 :: 信号がないため、運転する人が速度を落として人の顔を見る（注意する）から。
+J 最後の文の「みんなの心の中にある決まり」とは、どのような決まりだと考えられますか。 :: （例）おたがいの様子をよく見て、ゆずり合うという決まり。 :: look at people's faces / the driver stops
 ! the Netherlands=オランダ; traffic light=信号; sign=標識; accident=事故; engineer=技術者; dangerous=危険な; slow down=速度を落とす
 ~ square=広場
 
@@ -425,6 +435,7 @@ I {v:knocked}, and the door opened slowly. :: ノックをすると、ドアが�
 Q Was there a lamp on the table? :: Yes, there was.
 Q What floor was Room 305 on? :: It was on the third floor.
 J 305号室の決まりとは何ですか。 :: 本を1冊置いて、1冊を家に持って帰ること。
+J この部屋の本は、だれが持ってきたものだと考えられますか。 :: これまでにホテルにとまった客たち。 :: Leave one book here
 ! clerk=受付の人; guest=客; secret=秘密; knock=ノックする; lamp=ランプ
 ~ leave=置いていく; floor=階
 
@@ -454,6 +465,7 @@ There is a big {v:world} near you, too. :: あなたの近くにも、大きな�
 Q Where was the long line of students? :: It was by the pond.
 Q Are there small fish in the pond? :: Yes, there are.
 J 先生は、池の小さな魚の食べ物はどこにあると言っていますか。 :: どの1滴の水の中にもある。
+J 授業のあと、池の水についてのソウタの考えは、どのように変わっていたと考えられますか。 :: 何もないと思っていたが、生き物がたくさんいる世界だと思うようになった。 :: There is nothing here / there was a whole world in the water
 ! drop=1滴; pond=池; microscope=顕微鏡; stick=棒; living thing=生き物; whole=まるごとの; bottle=びん
 
 # 4 :: Is There a Doctor Here? :: お医者さんはいますか :: 体験 :: g2-u03
@@ -482,6 +494,7 @@ That night, I found my {v:dream}. :: その夜、私は自分の夢を見つけ�
 Q Was there a doctor on the plane? :: No, there was not.
 Q What did the writer find in the last bag? :: The writer found a small blue box.
 J 男性が言った「2人の英雄」とは、だれとだれですか。 :: 筆者の母と筆者。
+J 筆者がその夜に見つけた夢とは、どのようなものだと考えられますか。 :: （例）母のように、人の命や健康を守る仕事につくこと。 :: I am a nurse / That night, I found my dream.
 ! chest=胸; nurse=看護師; medicine=薬; hero=英雄; weak=弱い; suddenly=突然
 
 @g2-u05
@@ -512,6 +525,7 @@ I am going to open the shop again next spring!" :: 来年の春、私がこの�
 Q How many people came to the shop on the last day? :: Two hundred people did.
 Q Will Mrs. Kimura forget the day? :: No, she will not.
 J 筆者と友達は、3週間の間に何をしましたか。 :: 多くの家を訪ねて、店の古い写真を集めた。
+J 木村さんの声が少し悲しそうだったのは、なぜだと考えられますか。 :: 長年続けてきた店を閉めるのが、さびしかったから。 :: I am going to close my shop next month / seventy years old
 ! sweets=おかし; collect=集める; candy=あめ; forget=忘れる
 ~ close=閉める
 
@@ -550,6 +564,7 @@ Dad: Put your {v:raincoat} in your bag, and have fun! :: 父：かばんにレ�
 Q What does the TV say about tomorrow's weather? :: It says, "It will rain in the afternoon."
 Q Is Riko going to climb a mountain tomorrow? :: Yes, she is.
 J 父が、夕焼けの次の日は晴れることが多いと考えるのは、なぜですか。 :: 風はたいてい西から来るので、西のかわいた空気が次の日に来るから。
+J 今日のおばあさんのひざの様子からは、明日の天気はどうなると考えられますか。 :: 雨が降る。 :: your grandmother's knee hurts today / It always hurts before rain!
 ! west=西; dry=かわいた; knee=ひざ; raincoat=レインコート
 ~ right=正しい; mean=意味する; hurt=痛む
 
@@ -580,6 +595,7 @@ It will dance with the water. :: 水とおどるのです。
 Q What are the engineers going to build? :: They are going to build a city on the sea.
 Q Will there be schools in the city? :: Yes, there will.
 J 「この町は戦いません。水とおどるのです」とは、どのようなことですか。 :: 海にさからわず、海の動きに合わせて上がったり下がったりするということ。
+J 技術者たちがこの計画を考えたのは、なぜだと考えられますか。 :: 将来、島がしずんで住む場所をなくす人たちがいるから。 :: Some small islands will be under the water in the future.
 ! rise=上がる; engineer=技術者; platform=土台; roof=屋根; storm=あらし; fight against=〜と戦う; nature=自然
 ~ live on=-; power=電力
 
@@ -615,6 +631,7 @@ Your friend, Itsuki :: きみの友達　イツキより
 Q Who will meet Lucas at the airport? :: Itsuki and his mother will.
 Q Does the great-grandfather speak English? :: No, he does not.
 J イツキは、ひいおじいさんが何をすれば、ルーカスにその気持ちが伝わると考えていますか。 :: ルーカスの両手をにぎって笑うこと。
+J ルーカスがひいおじいさんからもらう物は、何だと考えられますか。 :: 木のおもちゃ。 :: He makes wooden toys, and he is making a small present for you now.
 ! teammate=チームの仲間; noodle=めん; pepper=コショウ; great-grandfather=ひいおじいさん; wooden=木の; secret=秘密
 
 @g2-u06
@@ -647,6 +664,7 @@ Would you like some hot {v:soup}? :: 温かいスープはいかがですか。
 Q Do the visitors have to talk by the fire? :: No, they do not (have to).
 Q Could the man carry his heavy bag last year? :: No, he could not.
 J 昨年、重いかばんを運べなかった男性を、ほかの登山者はどのように助けましたか。 :: かばんの中の荷物を、10人で分けて持った。
+J この小屋で星がとてもよく見えるのは、なぜだと考えられますか。 :: （例）高い山の上にあり、まわりに町の明かりがないから。 :: We are at 2,500 meters
 ! hut=小屋; follow=（決まりを）守る; thousands of=何千もの; trash=ごみ; climber=登山者; share=分け合う
 
 # 2 :: Could You Help Me? :: 手伝っていただけますか :: 会話 :: g2-u05
@@ -686,6 +704,7 @@ Shota: Then I {f:will be able to get|can get} a good score, and {r:you|観光客
 Q Which bus should the tourist take? :: The tourist should take the green bus.
 Q Will Shota go with the tourist? :: Yes, he will.
 J ショウタが観光客といっしょに行くと、2人にはそれぞれどのような良いことがありますか。 :: ショウタは英語の練習ができ、観光客は道に迷わない。
+J きのう、観光客がバスに何度も乗ることになったのは、なぜだと考えられますか。 :: 地図が読めず、まちがったバスに乗ってしまったから。 :: I can't read this map / Every bus was wrong.
 ! tourist=観光客; score=点数; get lost=道に迷う
 ~ go with ~=-; lose=-
 
@@ -717,6 +736,7 @@ Next month, we {f:will be able to play|can play} together at my cousin's wedding
 Q Could the father watch his soccer games in the first week? :: No, he could not.
 Q When do the writer's friends send messages? :: They send messages before eight.
 J 電話を使わない時間ができたことで、筆者は父についてどのようなことを知りましたか。 :: ギターをとてもじょうずにひけること。
+J この家の電話の決まりについて、筆者の気持ちはどのように変わったと考えられますか。 :: はじめはいやだったが、今は家族との楽しい時間だと思っている。 :: The first week was terrible. / we will be able to play together
 ! wooden=木の; terrible=ひどい; message=メッセージ; wedding=結婚式; cousin=いとこ; nobody=だれも〜ない
 ~ side=一面
 
@@ -748,6 +768,7 @@ You don't have to {v:believe} it. :: それを信じなくてもいいのです�
 Q What do birds change in the wind? :: They change the shape of their wings.
 Q Could the plane fly for an hour on that day? :: No, it could not.
 J 筆者は最後の段落で、「そんなことはできない」と言われたらどうすればよいと言っていますか。 :: それを信じなくてもよい。
+J 最初の飛行が「世界を変えた」と言えるのは、なぜだと考えられますか。 :: その成功がもとになり、今では飛行機で遠くまで行けるようになったから。 :: Now we can cross the sea in a day.
 ! wing=翼; get hurt=けがをする; ground=地面; shape=形; agree=賛成する; cross=わたる; second=秒
 
 @g2-u07
@@ -780,6 +801,7 @@ We {f:made|make} the driver a cake with orange {v:cream}. :: 私たちは運転�
 Q What did the driver give the writer? :: He gave the writer a small orange.
 Q Did the writer look sad on the bus? :: Yes, the writer did.
 J 筆者と祖母は、お礼に運転手に何をしましたか。 :: オレンジクリームのケーキを作ってあげた。
+J 運転手が筆者に "Wait a minute." と声をかけたのは、なぜだと考えられますか。 :: 筆者がいつも悲しそうなのに気づき、元気づけたかったから。 :: On the bus, I always looked sad.
 ! wife=妻; smell=〜のにおいがする; cream=クリーム
 
 # 2 :: The Color of Food :: 食べ物の色 :: 科学 :: g2-u06
@@ -807,6 +829,7 @@ Now he {f:calls|call} the plate "Doctor Blue." :: 今、おじはその皿を「
 Q What does the uncle call the blue plate? :: He calls it "Doctor Blue."
 Q Is blue food rare in nature? :: Yes, it is.
 J おばが、おじに青い皿を買ったのはなぜですか。 :: おじが毎晩食べすぎていたから。
+J 食べすぎに気をつけたい人が赤い皿を使うと、どうなりやすいと考えられますか。 :: おなかがすいた気持ちになり、かえって食べすぎてしまいやすい。 :: Red and yellow make us hungry
 ! taste=〜の味がする; turn on=（明かりを）つける; suddenly=急に; rare=めずらしい; nature=自然; plate=皿; thin=やせた
 
 # 3 :: Names of the Winds :: 風の名前 :: 文化 :: g2-u05
@@ -836,6 +859,7 @@ My grandfather's names give us the sea. :: 祖父の名前は、私たちに海�
 Q What did the grandfather tell the reporter? :: He told her a story about each wind.
 Q Does the strong wind make the sea dangerous? :: Yes, it does.
 J 東からの強い風が「うそつき」と呼ばれるのは、なぜですか。 :: 朝は青空を見せておいて、あとで海を危険にするから。
+J 祖父が今も風の名前を大切にしているのは、なぜだと考えられますか。 :: （例）名前には、漁師が海で学んだことや思い出がつまっているから。 :: My grandfather's names give us the sea.
 ! fishermen=fisherman（漁師）の複数形; south=南; east=東; liar=うそつき; dangerous=危険な; suddenly=突然; reporter=記者
 
 # 4 :: Please Teach Us Your Game :: きみの遊びを教えて :: 学校生活 :: g2-u06
@@ -866,6 +890,7 @@ We sent him ten kendamas. :: 私たちは彼にけん玉を10個送りました�
 Q What does Kofi call the game with stones? :: He calls it Oware.
 Q What did the writer's class send Kofi? :: They sent him ten kendamas.
 J オワレをするとき、何を速くしなければなりませんか。 :: 石を数えること。
+J 玉が鼻に当たったあと、教室の「空気があたたかくなった」とは、どのような様子になったことだと考えられますか。 :: みんなが笑って、打ちとけた様子。 :: Everyone laughed, and the room became warm.
 ! circle=円; count=数える; lost=lose（負ける）の過去形; wooden=木の; board=盤
 
 @g2-u08
@@ -895,6 +920,7 @@ But they bring children something important to think about. :: でも、子ど�
 Q What does Amina want to be? :: She wants to be a doctor.
 Q Can the children borrow the books for two weeks? :: Yes, they can.
 J アミナが毎晩本を読むのは、何のためですか。 :: 司書が次に来るまでに本を読み終えるため。
+J アミナが本を "my teachers" と呼んでいるのは、なぜだと考えられますか。 :: 知りたいことの多くを、本から学んでいるから。 :: I have many things to learn
 ! camel=ラクダ; desert=砂漠; librarian=司書; village=村; borrow=借りる; put up=（テントを）張る
 
 # 2 :: How to Say Sorry to a Tree :: 木へのあやまり方 :: 物語 :: g2-u07
@@ -924,6 +950,7 @@ There was only {v:one}, but {r:it|切り口の近くに咲いた1つの花} look
 Q Why did Yuto go to the park every Sunday? :: He went there to help the tree.
 Q Who is Mr. Sato? :: He is a tree doctor.
 J 佐藤さんは、何を毎週することが大切だと言いましたか。 :: 木の切り口を特別な薬でおおうこと。
+J ユウトが自分から "I broke the tree" と話したのは、なぜだと考えられますか。 :: だまっているのが苦しく、木を治したいと思ったから。 :: he could not sleep / Please tell me what to do.
 ! cherry tree=桜の木; branch=枝; truth=本当のこと; cover=おおう; medicine=薬; nobody=だれも〜ない
 ~ cut=切り口; hard=力いっぱい
 
@@ -954,6 +981,7 @@ It was a wonderful {v:mistake}. :: それはすばらしいまちがいでした
 Q Why did Mari go to the restaurant? :: She went there to eat curry.
 Q Do the waiters want to work? :: Yes, they do.
 J 店長は、接客係の人たちには何が必要だと言っていますか。 :: やさしい心を生かす（使う）場所。
+J 最後の文で、この出来事が "a wonderful mistake" と言われているのは、なぜだと考えられますか。 :: まちがいのおかげで、おいしい料理に出会い、女性の話も聞けたから。 :: they were really delicious / she just listened
 ! menu=メニュー; noodle=めん; manager=店長; reason=理由; waiter=接客係; memory=記憶; decide=決める; nobody=だれも〜ない
 
 # 4 :: Dear Future Me :: 未来の私へ :: 手紙 :: g2-u07
@@ -984,6 +1012,7 @@ Sakura at fourteen :: 14歳のサクラより
 Q How old is Sakura now? :: She is fourteen (years old).
 Q Does Sakura know how to start her studies in France? :: No, she does not.
 J サクラは、20歳の自分に何をするように頼んでいますか。 :: かばんに鉛筆を入れておくこと（絵をかき続けること）。
+J サクラが、毎日小さなことを1つしようと決めたのは、なぜだと考えられますか。 :: （例）父に答えられず、少しでも夢に近づきたいと思ったから。 :: I have no answer to give him.
 ! future=未来の; artist=画家; possible=可能な; decide=決める; French=フランス語; finger=指; pencil=鉛筆
 
 @g2-u09
@@ -1015,6 +1044,7 @@ He even sings to {v:his}! :: 兄は自分の豆に歌まで聞かせているの
 Q How many bean plants did the writer grow? :: The writer grew twenty (bean plants).
 Q Did the brother talk to his plants during the project? :: No, he did not.
 J 筆者の豆がよく育った本当の理由は何ですか。 :: 毎日見に行ったことで、水やりを忘れず、小さな問題にもすぐ気づいたから。
+J 兄が今、植物に歌まで歌っているのは、なぜだと考えられますか。 :: （例）毎日植物を見に行く大切さがわかり、世話が楽しくなったから。 :: visiting them every day was the secret
 ! bean=豆; project=研究; get used to=〜に慣れる; secret=秘けつ; weak=弱い
 ~ project=自由研究
 
@@ -1044,6 +1074,7 @@ Now, how about closing your {v:eyes} for one minute? :: さあ、1分間、目�
 Q What was the artist afraid of? :: She was afraid of stopping.
 Q Did the writer hear small sounds? :: Yes, the writer did.
 J 筆者は最後に、読者に何をすすめていますか。 :: 1分間、目を閉じること。
+J この大会で医者が心臓を調べるのは、何を知るためだと考えられますか。 :: その人が、どれだけ落ち着いて休めているか。 :: a quiet heart gets a good score
 ! contest=大会; ground=地面; score=点数; artist=芸術家; be afraid of=〜をこわがる; rest=休む
 ~ sound like ~=-; feeling=feel:感じる; art=技; clear=すっきりした
 
@@ -1074,6 +1105,7 @@ Thank you for not giving up on me. :: 私のことをあきらめないでくれ
 Q What is the speaker not good at? :: The speaker is not good at turning.
 Q Who is sitting over there? :: The speaker's sister is.
 J 話し手は、姉のどのような行動に感謝していますか。 :: 1年間、毎週日曜日にプールにさそい続けてくれたこと。
+J 話し手の姉が泣いているのは、なぜだと考えられますか。 :: 話し手が立ち直り、感謝の言葉を言ってくれて、うれしいから。 :: I am going to swim for Japan / Thank you for not giving up on me.
 ! accident=事故; give up=あきらめる; crutches=松葉づえ; be proud of=〜をほこりに思う; national=国の; swimsuit=水着; get tired of=〜につかれる
 ~ meeting=meet:会う; turn=ターンする; light=軽い; race=競争する
 
@@ -1114,6 +1146,7 @@ Kenta: I learned three words and one important {v:lesson} today! :: ケンタ：
 Q What does Kenta like doing? :: He likes eating tacos.
 Q Did Kenta drink some milk? :: Yes, he did.
 J ガルシア先生は、何を使うと新しい言葉を覚えられると言っていますか。 :: 手と鼻。
+J ケンタが "Ouch!" と言ったのは、なぜだと考えられますか。 :: チリを食べてしまい、とてもからかったから。 :: My mouth is on fire!
 ! Spanish=スペイン語; tacos=タコス; mistake=まちがい; lesson=教訓
 ~ hot=からい
 
@@ -1144,6 +1177,7 @@ We were so happy that we forgot to take a {v:photo}! :: 私たちはうれしく
 Q What gets on a bee's body when it visits a flower? :: Yellow powder does.
 Q Did the club members take a photo of the first bee? :: No, they did not.
 J ポスターには、ミツバチに何もされないためにどうすればよいと書いてありましたか。 :: 落ち着いていること。
+J もしミツバチなどの虫がいなくなったら、私たちの朝食はどうなると考えられますか。 :: くだものやトマトなどが、食べられなくなる。 :: many plants cannot make fruit or seeds / all need the help of insects
 ! bee=ミツバチ; powder=粉; seed=種; insect=虫; chemical=化学薬品; roof=屋上; calm=落ち着いた; plant=植える
 ~ get on ~=-; way=道
 
@@ -1173,6 +1207,7 @@ My friends {v:laugh} because the sky is blue. :: 空が青いので、友達は�
 Q Where were the writer and the grandfather going that day? :: They were going to the library.
 Q What did the writer get at the shop? :: The writer got some (cold) water.
 J 祖父が晴れた日にもかさを持ち歩いていたのは、なぜですか。 :: 帰るまでに、だれかに必要になるかもしれないと考えていたから。
+J 筆者が今、暑い日に祖父と同じことをしているのは、なぜだと考えられますか。 :: 祖父のやさしさを受けつぎ、困った人を助けたいから。 :: someone may need it
 ! although=〜だけれども; bottle=びん; afraid=こわがって
 ~ light=信号
 
@@ -1203,6 +1238,7 @@ But I will take the brown train again because its {v:window} is the most interes
 Q How long does the green train take? :: It takes thirty minutes.
 Q Is the brown train newer than the writer's father? :: No, it is not.
 J 筆者が茶色の電車にまた乗ろうと思うのは、なぜですか。 :: 窓からの景色が、世界でいちばんおもしろいテレビのようだから。
+J 茶色の電車が町のお年寄りに人気があるのは、なぜだと考えられますか。 :: （例）お客を待ってくれ、ゆっくり走り、若いころの思い出もあるから。 :: the driver waited for people to sit down / I built it when I was younger.
 ! seat=座席; popular=人気のある; noise=音; bridge=橋; built=build（造る）の過去形; cheap=安い
 ~ line=路線; take=（時間が）かかる
 
@@ -1232,6 +1268,7 @@ Hina laughed. :: ヒナは笑いました。
 Q Who is the shortest player on the writer's team? :: Hina is.
 Q Did the writer's team win the game? :: Yes, they did.
 J 相手の選手がヒナに「だれよりも大きかった」と言ったのは、どのような意味ですか。 :: 背は低いが、試合でだれよりもすばらしい活躍をしたという意味。
+J ヒナがコートに入ったとき、相手の選手たちが笑ったのは、なぜだと考えられますか。 :: 背が低いので、強くないと思ったから。 :: Hina is the shortest player
 ! court=コート; touch=ふれる; floor=床; hold out=差し出す; point=点
 ~ break=休けい; close=近い; against=〜を相手に
 
@@ -1265,6 +1302,7 @@ Daichi: But I will {v:use} an online dictionary when my bag is heavy! :: ダイ�
 Q Which is heavier, a paper dictionary or an online one? :: A paper dictionary is.
 Q When will Daichi use an online dictionary? :: He will use it when his bag is heavy.
 J ダイチは、紙の辞書でゆっくり単語をさがすことに、どのような良さがあると考えていますか。 :: その単語をより長い間覚えていられること。
+J アンナの最後の発言の "the smartest way" とは、この場合どのような方法だと考えられますか。 :: 時間はかかっても、単語をよく覚えられる方法。 :: the paper group got higher scores on the test
 ! dictionary=辞書; online=オンラインの; second=秒; score=点数; smart=かしこい
 
 # 4 :: Three Rivers, Three Records :: 3つの川、3つの記録 :: 地理 :: g2-u09
@@ -1292,6 +1330,7 @@ If you {o:look for the shortest street} or the oldest tree, you will find a new 
 Q Which is longer, the Shinano River or the Tone River? :: The Shinano River is.
 Q What do people use the water of the Butsubutsu River for? :: They use it for cooking.
 J 筆者は、大きいものや高いもののほかに、何がおもしろいと言っていますか。 :: いちばん小さなもの。
+J 筆者が最後に、自分の町で記録をさがすようにすすめているのは、なぜだと考えられますか。 :: 身近な所にも、おもしろい発見があると伝えたいから。 :: you will find a new story
 ! record=記録; bubble=あわ; beginning=始まり; nearby=近くの
 
 @g2-u12
@@ -1323,6 +1362,7 @@ It was as {v:sweet} as honey. :: それははちみつのようにあまかっ�
 Q Does the grandfather like the old theater better than any other place? :: Yes, he does.
 Q Does the grandfather remember the story of the movie? :: No, he does not.
 J 祖父にとって、最後の列の席がいちばんよい席なのはなぜですか。 :: 祖母と出会った（思い出の）席だから。
+J 映画が始まったとき、祖父はどのようなことを思い出していたと考えられますか。 :: 昔、この映画館で祖母と出会い、あめをもらったこと。 :: she laughed and gave me some candy
 ! theater=映画館; row=列; post=柱; screen=スクリーン; candy=あめ; honey=はちみつ
 
 # 3 :: Sleep Better, Learn More :: よく眠れば、もっと学べる :: 健康 :: g2-u10
@@ -1351,6 +1391,7 @@ So close this paper tonight, and go to {v:bed}! :: だから今夜はこのプ�
 Q Is sleep as important as study? :: Yes, it is.
 Q What time should you get up on Sundays? :: You should get up at the same time as on other days.
 J 「本は床に置かれたままです」とは、どのようなことをたとえていますか。 :: その日に学んだことが、脳の中で整理されないままになること。
+J 寝る直前まで電話の画面を見ていると、どうなると考えられますか。 :: 脳が朝の光をあびたようになり、よく眠れなくなる。 :: its light is as strong as the morning sun to your brain
 ! brain=脳; librarian=図書館員; shelves=shelf（たな）の複数形; turn off=（電源を）切る; midnight snack=夜食; compare A to B=AをBにたとえる
 
 # 4 :: My Rival, My Friend :: ライバルは友達 :: 学校生活 :: g2-u10
@@ -1380,6 +1421,7 @@ Nobody was as happy as we were that day. :: その日、私たちほど幸せな
 Q Who finished first in the summer race? :: Haruto did.
 Q Was the writer's time better than Haruto's old record? :: Yes, it was.
 J ハルトは、なぜ筆者のことを「こわい」と言ったのですか。 :: 筆者が毎日うまくなっているから。
+J ハルトの言葉を聞いたあと、2人の関係はどのように変わったと考えられますか。 :: ただの競争相手から、おたがいを高め合う友達になった。 :: we practiced together
 ! rival=競争相手; skill=技; record=記録; each other=おたがいに; race=競泳
 ~ hard=熱心に; time=タイム
 
@@ -1410,6 +1452,7 @@ But when people make it, the four villages {f:are tied|tie} together. :: でも�
 Q What is the bridge made of? :: It is made of grass.
 Q How many villages use the bridge? :: Four villages do.
 J 歩くためには必要でなくなった今でも、草の橋にはどのような役割がありますか。 :: いっしょに作ることで、4つの村（の人々）を結びつける役割。
+J この橋の作り方が、今も失われずに残っているのは、なぜだと考えられますか。 :: （例）村の人々がくり返し作り直し、若い人に伝えてきたから。 :: the bridge is made again every June
 ! iron=鉄; dry=ほす; rope=ロープ; thin=細い; thick=太い; Inca=インカの; modern=現代の; tie=結ぶ
 ~ drop=落とす; deep=深い
 
@@ -1468,6 +1511,7 @@ In Japan, fruit and cream are put in them, and visitors {f:are surprised|surpris
 Q When did the Earl of Sandwich live? :: He lived in the 18th century.
 Q Was the food known by the earl's name? :: Yes, it was.
 J 筆者によると、伯爵から来たものは何ですか。また、伯爵が発明したのではないものは何ですか。 :: 名前は伯爵から来た。パンに肉や野菜をはさんだ食べ物は伯爵が発明したのではない。
+J 友人たちが "I will have the same as Sandwich!" と言ったのは、なぜだと考えられますか。 :: 伯爵の食べ方が、手軽で便利だと思ったから。 :: He could eat it with one hand
 ! century=世紀; earl=伯爵; dirty=よごれた; however=しかし; invent=発明する; price=値段
 
 # 4 :: Tomorrow's Newspaper :: 明日の新聞 :: 仕事 :: g2-u12
@@ -1496,6 +1540,7 @@ It was a special newspaper, and our class photo was on the first {v:page}! :: �
 Q What time are the papers printed? :: They are printed at two in the morning.
 Q Were the students given a special newspaper? :: Yes, they were.
 J 大きなニュースではない犬の話を第1面にのせたのは、なぜですか。 :: 悲しいニュースが多い日で、読者には何か温かいものが必要だったから。
+J 第1面にのせる記事を選ぶとき、この新聞社はどのようなことも大切にしていると考えられますか。 :: ニュースの大きさだけでなく、読者の気持ちに合うかどうか。 :: our readers needed something warm
 ! invite=招く; reporter=記者; chosen=choose（選ぶ）の過去分詞; midnight=真夜中; save=助ける; print=印刷する、のせる; reader=読者; truck=トラック
 
 @g2-u14
@@ -1524,6 +1569,7 @@ She has just {v:bought} a red helmet with a small bell on it. :: 祖母はちょ
 Q Where did they practice? :: They practiced in the park.
 Q When did they start to practice? :: They started in April.
 J 祖母が「あと1週間待つくらい何でもない」と言ったのは、なぜですか。 :: 自転車に乗るのを、もう66年も待ってきたから。
+J 祖母が毎日 "Have you finished your homework yet?" と聞くのは、なぜだと考えられますか。 :: 早く筆者といっしょに自転車で出かけたいから。 :: When I say yes, we go out on our bikes.
 ! ridden=ride（乗る）の過去分詞; field=田、畑; helmet=ヘルメット; since=〜から
 ~ live on=-
 
@@ -1552,6 +1598,7 @@ What have we {v:left} for the people of the future? :: 私たちは、未来の�
 Q Where is the clock? :: It is inside a mountain in Texas.
 Q What has the writer's town lost in the last twenty years? :: It has lost many old trees and old houses.
 J 技術者は、未来のための時計を造ると、人々がどうなると考えていますか。 :: 未来のことも考え始めるようになる。
+J 筆者は、自分の町についてどのように感じていると考えられますか。 :: 未来の人に残すべきものが失われていて、残念だ（心配だ）。 :: What have we left for the people of the future?
 ! engineer=技術者; power=動かす; such a=そのような; future=未来; inside=〜の中に
 ~ hand=手
 
