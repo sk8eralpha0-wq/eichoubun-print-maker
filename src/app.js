@@ -6,6 +6,8 @@ import { openCustom, openPassage } from './core/passage.js';
 import { chooseVocab, createVocab } from './core/vocab.js';
 import { buildSteps, canStep } from './core/steps.js';
 import { answerBlocks, esc, grammarBlocks, head, passageBlocks, questionBlocks, stepAnswers, stepOne, stepThree, stepTwo, timerBlock, translationBlocks, vocabBlocks } from './core/sheets.js';
+import { B4, b4Pdf, b4Scale, pairs } from './core/b4.js';
+import { sheetImage } from './picture.js';
 import { numberLines, paginate, paperSize } from './paginate.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -43,10 +45,11 @@ const SPACES = [
   ['normal', '標準', '準備・読解・訳・解答を分けて、読みやすくのせます'],
   ['write', '書き込み', '長文読解のページだけ、本文の行間と解答の線を広くします（枚数は増えます）'],
 ];
-const DEFAULTS = { sections: { vocab: true, grammar: true, reading: true, translation: true, answer: true }, vocabCount: 20, vocabMode: 'list', grammarCount: 6, counts: { ...PRESETS.find((x) => x.id === 'standard').counts }, paper: 'A4', size: 'm', lineNo: true, notes: true, timer: false, space: 'normal', focus: '', skills: false, steps: false, stepOn: { s1: true, s2: true, s3: true, ja: false, ans: true } };
+const DEFAULTS = { sections: { vocab: true, grammar: true, reading: true, translation: true, answer: true }, vocabCount: 20, vocabMode: 'list', grammarCount: 6, counts: { ...PRESETS.find((x) => x.id === 'standard').counts }, paper: 'A4', size: 'm', lineNo: true, notes: true, timer: false, space: 'normal', focus: '', skills: false, steps: false, b4: false, stepOn: { s1: true, s2: true, s3: true, ja: false, ans: true } };
 const saved = store.get('settings', {});
 const set = { ...DEFAULTS, ...saved, sections: { ...DEFAULTS.sections, ...saved.sections }, counts: { ...DEFAULTS.counts, ...saved.counts }, stepOn: { ...DEFAULTS.stepOn, ...saved.stepOn } };
 
+const touch = matchMedia('(pointer: coarse)').matches;   // スマホ・タブレット。印刷の画面で用紙を決められないので、B4 は PDF で渡す
 const newSeed = () => 100001 + Math.floor(Math.random() * 899999);
 const st = { view: 'library', tab: 'pick', grade: 1, passage: null, seed: newSeed(), picks: {}, gpicks: [], seen: new Set(), draft: null, pages: [], built: null };
 let customs = store.get('customs', []);
@@ -293,36 +296,92 @@ function sideView() {
     <section><h3>文字と本文</h3>${seg('size', set.size, [['s', '小'], ['m', '中'], ['l', '大']])}
       <label class="check"><input type="checkbox" data-flag="lineNo"${set.lineNo ? ' checked' : ''}><span>行番号（5行ごと）</span></label><label class="check"><input type="checkbox" data-flag="notes"${set.notes ? ' checked' : ''}><span>本文の下に（注）</span></label>${set.steps ? '' : `<label class="check"><input type="checkbox" data-flag="timer"${set.timer ? ' checked' : ''}><span>読むのにかかった時間を書く欄</span></label>`}</section>
     <section><h3>プリント番号</h3><form class="seed" data-form="seed"><input name="seed" inputmode="numeric" value="${st.seed}" aria-label="プリント番号"><button class="btn small">この番号で作る</button></form><p class="tip">長文・設定・番号が同じなら、同じ問題になります。</p></section></details></div>
-    <div class="side-foot">${!p ? '<p><span>長文を選ぶと印刷できます。</span></p>' : away ? `<p><span>前に選んだプリント（いまの画面とは別です）</span><b class="en">${esc(p.title)}</b></p>` : `<p><b class="en">${esc(p.title)}</b><span>${madeOf()}</span><span>全${pagesCount()}ページ（問題${pagesCount('q')}・解答など${pagesCount('a')}）</span></p>`}
+    <div class="side-foot">${!p ? '<p><span>長文を選ぶと印刷できます。</span></p>' : away ? `<p><span>前に選んだプリント（いまの画面とは別です）</span><b class="en">${esc(p.title)}</b></p>` : `<p><b class="en">${esc(p.title)}</b><span>${madeOf()}</span><span>全${pagesCount()}ページ（問題${pagesCount('q')}・解答など${pagesCount('a')}）${set.b4 ? `<b class="b4-n">→ B4 ${pairs(st.pages).length}枚</b>` : ''}</span></p>`}
       ${away ? '<button type="button" class="btn big" data-tab="paper">前のプリントを開く</button>' : `${st.tab === 'pick' ? `<button type="button" class="btn primary big" data-tab="paper"${p ? '' : ' disabled'}>プリントを確認する</button>` : ''}
-      <button type="button" class="btn ${st.tab === 'paper' ? 'primary ' : ''}big" data-print=""${pagesCount() ? '' : ' disabled'}>すべて印刷する</button>
-      <div class="two"><button type="button" class="btn small" data-print="q"${pagesCount('q') ? '' : ' disabled'}>問題だけ</button><button type="button" class="btn small" data-print="a"${pagesCount('a') ? '' : ' disabled'}>解答・訳だけ</button></div>`}</div>`;
+      <label class="check b4"><input type="checkbox" data-flag="b4"${set.b4 ? ' checked' : ''}><span>B4に2枚ずつ並べる<small>${touch ? 'B4のPDFを作り、印刷や共有ができます' : `${set.paper}のプリント2枚を、B4横1枚に`}</small></span></label>
+      <button type="button" class="btn ${st.tab === 'paper' ? 'primary ' : ''}big" data-print=""${pagesCount() ? '' : ' disabled'}>${set.b4 && touch ? 'B4のPDFを作る（すべて）' : 'すべて印刷する'}</button>
+      <div class="two"><button type="button" class="btn small" data-print="q"${pagesCount('q') ? '' : ' disabled'}>問題だけ</button><button type="button" class="btn small" data-print="a"${pagesCount('a') ? '' : ' disabled'}>解答・訳だけ</button></div>${set.b4 && !touch ? `<button type="button" class="link" data-pdf${pagesCount() ? '' : ' disabled'}>印刷しないでB4のPDFを作る</button>` : ''}`}</div>`;
 }
 const update = () => { store.set('settings', set); refill(); layout(); draw(); };
 
 // ---- 印刷 ----
+const pagesOf = (group) => st.pages.filter((p) => !group || p.dataset.group === group);
 function preparePrint(group = '') {
   const box = $('#print-root');
   box.className = `paper-${set.paper} size-${set.size}`;
-  box.replaceChildren(...st.pages.filter((p) => !group || p.dataset.group === group).map((p) => p.cloneNode(true)));
+  const pages = pagesOf(group), size = set.b4 ? B4 : paperSize(set.paper);
+  box.replaceChildren(...(set.b4 ? pairs(pages).map((pair) => {
+    const duo = document.createElement('div');
+    duo.className = 'duo';
+    for (const p of pair) { const half = document.createElement('div'), copy = p.cloneNode(true); half.className = 'half'; const [pw] = paperSize(set.paper), k = b4Scale(paperSize(set.paper)); copy.style.cssText = `transform:scale(${k});left:${(B4[0] / 2 - pw * k) / 2}mm`; half.append(copy); duo.append(half); }
+    return duo;
+  }) : pages.map((p) => p.cloneNode(true))));
   let css = $('#page-size');
   if (!css) { css = document.createElement('style'); css.id = 'page-size'; document.head.append(css); }
-  css.textContent = `@page{size:${paperSize(set.paper).map((x) => `${x}mm`).join(' ')};margin:0}`;
+  css.textContent = `@page{size:${size.map((x) => `${x}mm`).join(' ')};margin:0}`;
 }
 let printing = false;
+const fileName = (group) => `${st.passage.title}_${{ q: '問題', a: '解答' }[group] ?? 'プリント'}_${st.seed}`.replace(/[\\/:*?"<>|]/g, '');
 function print(group) {
   preparePrint(group);
-  const title = document.title, p = st.passage;
-  document.title = `${p.title}_${{ q: '問題', a: '解答' }[group] ?? 'プリント'}_${st.seed}`.replace(/[\\/:*?"<>|]/g, '');
+  const title = document.title;
+  document.title = fileName(group);
   printing = true;
-  const entry = { pid: p.id, title: p.title, seed: st.seed, picks: st.picks, gpicks: st.gpicks, mc: st.oldOrder ? 0 : 2, set: structuredClone(set), at: new Date().toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' }) };
-  const same = (h) => h.pid === entry.pid && h.seed === entry.seed && !!h.set?.steps === !!entry.set.steps && JSON.stringify([h.picks, h.gpicks]) === JSON.stringify([entry.picks, entry.gpicks]);
-  history = [entry, ...history.filter((h) => !same(h))].slice(0, 100);
-  store.set('history', history);
+  record();
   window.print();
   printing = false;
   document.title = title;
   draw();
+}
+/** 「作ったプリント」に残す。 */
+function record() {
+  const p = st.passage;
+  const entry = { pid: p.id, title: p.title, seed: st.seed, picks: st.picks, gpicks: st.gpicks, mc: st.oldOrder ? 0 : 2, set: structuredClone(set), at: new Date().toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' }) };
+  const same = (h) => h.pid === entry.pid && h.seed === entry.seed && !!h.set?.steps === !!entry.set.steps && JSON.stringify([h.picks, h.gpicks]) === JSON.stringify([entry.picks, entry.gpicks]);
+  history = [entry, ...history.filter((h) => !same(h))].slice(0, 100);
+  store.set('history', history);
+}
+let making = false;
+/** B4 の PDF を作って、共有（印刷・コンビニ用アプリなど）と保存の画面を出す。 */
+async function makePdf(group) {
+  if (making) return;
+  making = true;
+  const name = `${fileName(group)}_B4.pdf`, sheets = [], list = pairs(pagesOf(group)), size = paperSize(set.paper), total = list.flat().length;
+  const box = document.createElement('dialog');
+  box.className = 'peek pdf';
+  box.innerHTML = '<div class="peek-body"><p role="status">PDFを作っています…</p></div>';
+  document.body.append(box);
+  let url, closed = false;
+  box.addEventListener('close', () => { closed = true; box.remove(); if (url) setTimeout(() => URL.revokeObjectURL(url), 60000); });
+  box.addEventListener('click', (ev) => { if (ev.target === box || ev.target.closest('[data-close]')) box.close(); });
+  box.showModal();
+  try {
+    let n = 0;
+    for (const pair of list) {
+      const images = [];
+      for (const p of pair) {
+        if (closed) return;
+        $('[role=status]', box).textContent = `PDFを作っています…（${n += 1} / ${total}ページ）`;
+        images.push(await sheetImage(p, size));
+      }
+      sheets.push(images);
+    }
+    if (closed) return;
+    const file = new File([b4Pdf(sheets)], name, { type: 'application/pdf' }), share = !!navigator.canShare?.({ files: [file] });
+    url = URL.createObjectURL(file);
+    box.innerHTML = `<div class="peek-head"><div><h2>B4のPDFができました</h2><p>B4横 ${sheets.length}枚（${total}ページ分）</p></div><button type="button" class="btn small" data-close>閉じる</button></div>
+      <div class="peek-body">${share ? '<button type="button" class="btn primary big" data-share>印刷・共有する</button>' : ''}<a class="btn big${share ? '' : ' primary'}" href="${url}" download="${esc(name)}">PDFを保存する</a>
+      <p class="tip">印刷のときは、用紙に「B4」を選び、向きは横にします。家のプリンターがB4に対応していないときは、保存したPDFを、コンビニのプリントサービスのアプリに登録すると、店のコピー機でB4に印刷できます。</p></div>`;
+    $('[data-share]', box)?.addEventListener('click', async () => {
+      try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') toast('共有の画面を開けませんでした。「PDFを保存する」を使ってください'); }
+    });
+    record();
+    draw();
+  } catch (error) {
+    console.error(error);
+    box.close();
+    toast('PDFを作れませんでした。もう一度ためしてください');
+  } finally { making = false; }
 }
 addEventListener('beforeprint', () => { if (!printing) preparePrint(); });   // ⌘P で印刷したとき
 
@@ -351,7 +410,8 @@ root.addEventListener('click', (ev) => {
     update();
     $(`[data-step="${d.step}"][data-by="${d.by}"]`)?.focus();
   }
-  else if ('print' in d) print(d.print);
+  else if ('pdf' in d) makePdf('');
+  else if ('print' in d) { if (set.b4 && touch) makePdf(d.print); else print(d.print); }
   else if (d.act) questionAction(d.act, el.closest('.q-tools').dataset);
   else if (d.do === 'reseed') { st.seed = newSeed(); st.oldOrder = false; st.picks = {}; st.gpicks = []; refill(); layout(); draw(); toast('新しい番号で作り直しました'); }
   else if (d.do === 'new') { st.draft = blankDraft(); draw(); }
@@ -420,7 +480,7 @@ function removeCustom(id) {
 }
 function reopen(h) {
   if (!load(h.pid)) return toast('この英文は削除されています');
-  Object.assign(set, { timer: false, space: 'normal', focus: '', skills: false, steps: false }, structuredClone(h.set), { more: set.more });
+  Object.assign(set, { timer: false, space: 'normal', focus: '', skills: false, steps: false }, structuredClone(h.set), { more: set.more, b4: set.b4 });
   store.set('settings', set);
   choose(h.pid, { seed: h.seed, picks: h.picks, gpicks: h.gpicks, oldOrder: !h.mc });
   st.tab = 'paper';

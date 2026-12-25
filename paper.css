@@ -69,7 +69,8 @@
   body{background:#fff!important;margin:0}
   #app,#toast,#measure{display:none!important}
   #print-root{display:block}
-  #print-root .sheet{break-after:page;break-inside:avoid}#print-root .sheet:last-child{break-after:auto}
+  #print-root>*{break-after:page;break-inside:avoid}#print-root>:last-child{break-after:auto}
+  .duo{display:flex;width:364mm;height:256.9mm;overflow:hidden}.half{width:182mm;height:256.9mm;overflow:hidden;position:relative;contain:strict}.half .sheet{position:absolute;top:0;transform-origin:0 0}
 }
 
 .sheet .words.list .word{min-height:7.8mm}
