@@ -1,6 +1,7 @@
 // プリントの中身（HTMLのかたまり＝ブロック）を作る。ページに分けるのは src/paginate.js。
 import { TYPES } from './build.js';
 import { STOP, norm } from './vocab.js';
+import { slash } from './steps.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const en = (s) => `<span class="en">${esc(s)}</span>`;
@@ -133,5 +134,48 @@ export function answerBlocks({ groups, words, wordTest, items, skills = [] }) {
   }
   if (wordTest && words.length) { out.push(head('答', '単語の準備')); out.push(...vocabBlocks(words, 'list', true)); }
   return out;
+}
+// ---- 3ステップ読み ----
+const KANA = 'アイウエオカ';
+const NUM = '❶❷❸❹❺❻❼❽❾❿⓫⓬⓭⓮⓯⓰⓱⓲⓳⓴';
+const cards = (list) => `<ol class="cards-ja">${list.map((s, n) => `<li><b>${KANA[n]}</b><span>${esc(s.ja)}</span></li>`).join('')}</ol>`;
+const guide = (text) => block(`<p class="guide">${text}</p>`);
+/** 読み終わりのふり返り。3回とも同じ欄にして、へり方が見えるようにする。 */
+const lookBack = (n) => `<div class="look"><b>${n}回目をふり返ろう</b><span>すらすら読めた ・ だいたい読めた ・ まだむずかしい<small>（○でかこむ）</small></span><span>わからなかった文 <u></u> 文</span></div>`;
+/** ふり返りだけが次の紙にのらないように、最後のかたまりに付ける。 */
+const withLook = (n, blocks) => [...blocks.slice(0, -1), block(`<div>${blocks.at(-1).html}${lookBack(n)}</div>`)];
+/** 英文を文ごとに番号つきで並べる。長いかたまりはページの途中で分けられる。 */
+const bite = (k, rows, tail = '') => rows.map((r, n) => block(`<div class="bite${n ? '' : ' first'}">${n ? '<i></i>' : `<i>${NUM[k] ?? k + 1}</i>`}${r}</div>`, { keep: true })).concat(tail ? [block(tail)] : []);
+
+export function stepOne(p, t) {
+  if (!t.totals[0]) return [];
+  return withLook(1, [guide('英文を読み、右の日本語で意味を確かめましょう。<br>□には、下の訳から合うものを選んで、記号を書きます。'),
+    ...t.one.flatMap((b, k) => bite(k, b.list.map((s) => { const q = b.blanks.get(s.i); return `<p class="en">${esc(s.en)}</p>${q ? `<p class="hole"><b>(${q.no})</b><span class="ox"></span></p>` : `<p>${esc(s.ja)}</p>`}`; }), b.shown.length ? cards(b.shown) : ''))]);
+}
+/** hints: 文の番号 → [[語, 意味], …] */
+export function stepTwo(p, t, hints) {
+  let no = 0;
+  return withLook(2, [guide(`<b>/</b> で区切りながら、前から順に意味をつかみましょう。${t.totals[1] ? '<br>❶❷…を1つ読むごとに、書いてあったことを選びます。' : ''}`),
+    ...t.two.flatMap((b, k) => {
+      const words = b.list.flatMap((s) => hints.get(s.i) ?? []).slice(0, 5);
+      return [block(`<div class="chunk"><i>${NUM[k] ?? k + 1}</i><div><p class="en">${b.list.map((s) => slash(s.en).map((c) => `<span>${esc(c)}</span>`).join('<em> / </em>')).join(' <em>//</em> ')}</p>${words.length ? `<p class="hintbox"><b>ことばのヒント</b>${words.map(([w, ja]) => `<span class="nb">${en(w)} ${esc(ja)}</span>`).join('　')}</p>` : ''}</div></div>`, { keep: !!b.right }),
+        ...(b.right ? [block(`<div class="pick"><p><b>(${no += 1})</b> この部分に書いてあるのは、どれですか。<span class="ox"></span></p>${cards(b.shown)}</div>`)] : [])];
+    })]);
+}
+export function stepThree(p, t, notes) {
+  const q = t.three.cards.length > 0, out = [guide('ヒントなしで、終わりまで通して読みましょう。<br>わからない文があっても止まらず、<b>線を引いて先へ</b>進みます。'),
+    block(`<div class="laps"><b>読むのにかかった時間</b>${['1回目', '2回目', '3回目'].map((x) => `<span>${x} <u></u> 分 <u></u> 秒</span>`).join('')}<small>くり返して、1回目の自分とくらべましょう。声に出して読むのもよい練習です。</small></div>`),
+    ...passageBlocks(p, new Map(), notes),
+    ...(q ? [block(`<div class="q"><p class="ask"><span>本文に出てくる順に、記号を並べましょう。</span></p>${cards(t.three.cards)}<p class="flow">${t.three.cards.map(() => '<span class="ox"></span>').join('<i>→</i>')}</p></div>`)] : [])];
+  return q ? withLook(3, out) : [...out, block(lookBack(3))];
+}
+export function stepAnswers(t, on) {
+  const li = (list) => list.map(([m, a, note]) => `<li><b>${m}</b><span><b class="big">${a}</b>${note ? `<small class="en">${esc(note)}</small>` : ''}</span></li>`).join('');
+  const row = (n, label, body, wide) => block(`<div class="ans${wide ? ' wide' : ''}"><h4>ステップ${'①②③'[n]}<small>${label}</small></h4><ul>${body}</ul></div>`);
+  const out = [];
+  if (on[0] && t.totals[0]) out.push(row(0, '日本語といっしょに読む', li(t.one.flatMap((b) => [...b.blanks.values()].map((x) => [`(${x.no})`, x.answer]))), true));
+  if (on[1] && t.totals[1]) t.two.filter((b) => b.right).forEach((b, n) => out.push(row(1, `区切って読む (${n + 1})`, li([[`(${n + 1})`, b.answer, b.right.en]]))));
+  if (on[2] && t.totals[2]) out.push(row(2, '自分の力で読む', li([['', t.three.answer.join(' → ')]])));
+  return out.length ? [head('答', '3ステップ読み'), ...out] : [];
 }
 export { head };

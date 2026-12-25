@@ -4,7 +4,8 @@ import { MAX_COUNT, TYPES, TYPE_IDS, buildQuestions, fillPicks, grammarItems, mc
 import { CONTENT, SKILLS, skillCount, skillOf, skillRows } from './core/skills.js';
 import { openCustom, openPassage } from './core/passage.js';
 import { chooseVocab, createVocab } from './core/vocab.js';
-import { answerBlocks, esc, grammarBlocks, head, passageBlocks, questionBlocks, timerBlock, translationBlocks, vocabBlocks } from './core/sheets.js';
+import { buildSteps, canStep } from './core/steps.js';
+import { answerBlocks, esc, grammarBlocks, head, passageBlocks, questionBlocks, stepAnswers, stepOne, stepThree, stepTwo, timerBlock, translationBlocks, vocabBlocks } from './core/sheets.js';
 import { numberLines, paginate, paperSize } from './paginate.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -21,6 +22,15 @@ const PRESETS = [
   { id: 'standard', label: '文法＋読解', note: '文法と読解の問題を少しずつ（標準）', counts: { f: 2, v: 4, o: 2, r: 1, t: 1, tf: 4, mc: 2, qa: 2, desc: 1 } },
   { id: 'exam', label: '入試対策', note: '本文の中の問題もふくめて、書いて答える問題を多めに', counts: { f: 3, v: 0, o: 2, r: 2, t: 2, tf: 4, mc: 3, qa: 3, desc: 3 } },
 ];
+// 3ステップ読み：同じ長文を、ヒントを減らしながら3回読む。文法・単語の問題は入れない
+const STEP_NOTE = '英語が苦手な人向け。同じ長文を、ヒントを減らしながら3回読みます。答えは記号だけです';
+const STEPS = [
+  ['s1', '① 日本語といっしょに読む', '訳を見ながら読み、ぬけている訳を選ぶ'],
+  ['s2', '② 区切って読む', '区切り（/）とことばのヒントで、少しずつ読む'],
+  ['s3', '③ 自分の力で読む', 'ヒントなしで通して読み、出来事の順を答える'],
+  ['ja', '本文と全訳', '読み終えたあとの確認用'],
+  ['ans', '解答', '①〜③の答え'],
+];
 const SECTIONS = [
   ['vocab', '単語の準備', '本文の語を英単語データから'],
   ['grammar', '文法の準備', '本文の文法を総合文法から'],
@@ -33,9 +43,9 @@ const SPACES = [
   ['normal', '標準', '準備・読解・訳・解答を分けて、読みやすくのせます'],
   ['write', '書き込み', '長文読解のページだけ、本文の行間と解答の線を広くします（枚数は増えます）'],
 ];
-const DEFAULTS = { sections: { vocab: true, grammar: true, reading: true, translation: true, answer: true }, vocabCount: 20, vocabMode: 'list', grammarCount: 6, counts: { ...PRESETS.find((x) => x.id === 'standard').counts }, paper: 'A4', size: 'm', lineNo: true, notes: true, timer: false, space: 'normal', focus: '', skills: false };
+const DEFAULTS = { sections: { vocab: true, grammar: true, reading: true, translation: true, answer: true }, vocabCount: 20, vocabMode: 'list', grammarCount: 6, counts: { ...PRESETS.find((x) => x.id === 'standard').counts }, paper: 'A4', size: 'm', lineNo: true, notes: true, timer: false, space: 'normal', focus: '', skills: false, steps: false, stepOn: { s1: true, s2: true, s3: true, ja: false, ans: true } };
 const saved = store.get('settings', {});
-const set = { ...DEFAULTS, ...saved, sections: { ...DEFAULTS.sections, ...saved.sections }, counts: { ...DEFAULTS.counts, ...saved.counts } };
+const set = { ...DEFAULTS, ...saved, sections: { ...DEFAULTS.sections, ...saved.sections }, counts: { ...DEFAULTS.counts, ...saved.counts }, stepOn: { ...DEFAULTS.stepOn, ...saved.stepOn } };
 
 const newSeed = () => 100001 + Math.floor(Math.random() * 899999);
 const st = { view: 'library', tab: 'pick', grade: 1, passage: null, seed: newSeed(), picks: {}, gpicks: [], seen: new Set(), draft: null, pages: [], built: null };
@@ -47,7 +57,7 @@ let vocab, grammar;
 function toast(text) { const t = $('#toast'); t.textContent = text; t.classList.add('on'); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('on'), 3200); }
 const unit = (id) => grammar.units.find((u) => u.id === id);
 const unitLabel = (id) => { const u = unit(id); return u ? `中${u.grade}・${u.title}` : ''; };
-const presetNow = () => { const now = JSON.stringify(TYPE_IDS.map((t) => set.counts[t])); return PRESETS.find((x) => JSON.stringify(TYPE_IDS.map((t) => x.counts[t])) === now); };
+const presetNow = () => { if (set.steps) return null; const now = JSON.stringify(TYPE_IDS.map((t) => set.counts[t])); return PRESETS.find((x) => JSON.stringify(TYPE_IDS.map((t) => x.counts[t])) === now); };
 const load = (id) => { const c = customs.find((x) => x.id === id); if (c) return openCustom(c, vocab); const p = PASSAGES.find((x) => x.id === id); return p ? openPassage(p) : null; };
 
 // ---- プリントを組み立てる ----
@@ -83,6 +93,7 @@ function layout() {
   host.replaceChildren();
   st.pages = [];
   if (!p) return;
+  if (set.steps) return layoutSteps(p, host);
   const w = words();
   const q = buildQuestions(p, st.picks, st.seed, st.oldOrder);
   const items = grammarItems(grammar, st.gpicks, st.seed, vocab);
@@ -98,10 +109,33 @@ function layout() {
     ...(set.timer ? timerBlock(p.wordCount) : []), ...passageBlocks(p, q.inline, set.notes ? notesOf(p, w, q.inline) : []), ...questionBlocks(q.groups)] });
   if (on.translation) secs.push({ kind: 'translation', group: 'a', sub, title: '本文と全訳', blocks: [head('訳', esc(p.title), esc(p.ja)), ...translationBlocks(p)] });
   if (on.answer) { const blocks = answerBlocks({ groups: on.reading ? q.groups : [], items: on.grammar ? items : [], words: on.vocab ? w.chosen : [], wordTest: set.vocabMode === 'test', skills: on.reading && set.skills ? skillRows(p, q.groups) : [] }); if (blocks.length) secs.push({ kind: 'answer', group: 'a', sub, title: '解答', blocks }); }
-  st.pages = paginate(host, set.space === 'save' ? joined(secs) : secs, { paper: set.paper, size: set.size, space: set.space, footer: `${esc(p.title)}　No.${st.seed}` });
+  finishPages(host, set.space === 'save' ? joined(secs) : secs);
+  st.built = { q, w, items };
+}
+function finishPages(host, secs) {
+  const p = st.passage;
+  st.pages = paginate(host, secs, { paper: set.paper, size: set.size, space: set.steps ? 'normal' : set.space, footer: `${esc(p.title)}　No.${st.seed}` });
   st.pages.forEach((s, i) => { $('.pg', s).textContent = `${i + 1} / ${st.pages.length}`; });
   if (set.lineNo) numberLines(st.pages);
-  st.built = { q, w, items };
+}
+/** 3ステップ読み。①②③はヒントの量がちがうので、省紙でも別々の紙にする（配る日を分けられる）。 */
+function layoutSteps(p, host) {
+  const w = words(), t = buildSteps(p, st.seed), on = set.stepOn, sub = `中${p.grade}・${esc(p.genre)}・${p.wordCount}語`, title = `<span class="en">${esc(p.title)}</span>`, secs = [];
+  const sheet = (n, name, blocks) => { if (blocks.length) secs.push({ kind: `step${n}`, group: 'q', sub: `3ステップ読み・${sub}`, title: `ステップ${'①②③'[n - 1]}　${name}`, name: true, score: 0, blocks: [head('読', title, esc(p.ja)), ...blocks] }); };
+  if (on.s1) sheet(1, '日本語といっしょに読む', stepOne(p, t));
+  if (on.s2) sheet(2, '区切って読む', stepTwo(p, t, hintsOf(p, w)));
+  if (on.s3) sheet(3, '自分の力で読む', stepThree(p, t, set.notes ? Object.entries(p.notes) : []));
+  if (on.ja) secs.push({ kind: 'translation', group: 'a', sub, title: '本文と全訳', blocks: [head('訳', title, esc(p.ja)), ...translationBlocks(p)] });
+  if (on.ans) { const blocks = stepAnswers(t, [on.s1, on.s2, on.s3]); if (blocks.length) secs.push({ kind: 'answer', group: 'a', sub, title: '解答', blocks }); }
+  finishPages(host, secs);
+  st.built = { q: { groups: [], total: 0 }, w, items: [], steps: t };
+}
+/** ②のことばのヒント：長文に付けた注と、むずかしめの語を、はじめて出てくる文に付ける。 */
+function hintsOf(p, w) {
+  const out = new Map(), add = (si, x) => out.set(si, [...(out.get(si) ?? []), x]), noted = Object.entries(p.notes);
+  for (const [k, ja] of noted) { const s = p.sentences.find((x) => x.en.toLowerCase().includes(k.toLowerCase())); if (s && ja) add(s.i, [k, ja]); }
+  for (const x of chooseVocab(w.found, p.grade, Math.ceil(p.sentences.length * 0.8), w.off)) if (x.ja && !noted.some(([k]) => k.toLowerCase().includes(x.en.toLowerCase()))) add(x.si, [x.en, x.ja.replace(/\n/g, ' ')]);
+  return out;
 }
 /** 省紙：問題どうし・解答どうしを、同じ紙に続けてのせる。 */
 function joined(secs) {
@@ -157,10 +191,12 @@ function libraryView() {
   const focus = SKILLS.find((s) => s.id === set.focus), hits = (raw) => !focus || skillCount(openPassage(raw), focus.id);
   const units = grammar.units.filter((u) => u.grade === st.grade && PASSAGES.some((p) => p.unit === u.id && hits(p)));
   const no = (id) => grammar.units.filter((u) => u.grade === st.grade).findIndex((u) => u.id === id) + 1;
+  // 単元の4本のうち、いちばん短いもの。はじめの1本に選びやすくする
+  const short = new Set(grammar.units.map((u) => PASSAGES.filter((p) => p.unit === u.id).map(openPassage).sort((a, b) => a.wordCount - b.wordCount)[0]?.id));
   const card = (raw, n) => { const p = openPassage(raw); return `<div class="card wrap${selected(p.id) ? ' on' : ''}"><button type="button" class="card-main" data-choose="${p.id}" aria-pressed="${selected(p.id)}">
-      <span class="card-top"><b class="g g${p.grade}">${n + 1}</b><span>${esc(p.genre)}・${p.wordCount}語・1文平均${perSentence(p)}語${focus ? `・${focus.label}${skillCount(p, focus.id)}問` : ''}</span>${printed.has(p.id) ? '<span class="done">印刷ずみ</span>' : ''}</span>
+      <span class="card-top"><b class="g g${p.grade}">${n + 1}</b><span>${esc(p.genre)}・${p.wordCount}語・1文平均${perSentence(p)}語${focus ? `・${focus.label}${skillCount(p, focus.id)}問` : ''}</span>${short.has(p.id) ? '<span class="first-one">いちばん短い</span>' : ''}${printed.has(p.id) ? '<span class="done">印刷ずみ</span>' : ''}</span>
       <strong class="en">${esc(p.title)}</strong><span class="card-ja">${esc(p.ja)}</span></button><div class="card-foot"><button type="button" class="link" data-peek="${p.id}" aria-label="${esc(p.title)}の本文を見る">本文を見る</button></div></div>`; };
-  return `<h1>内蔵の長文から作る</h1><p class="lead">単元の文法を習い終えたら、その単元の長文を練習します。どの長文も、その単元までに習う文法で書いてあります。</p>
+  return `<h1>内蔵の長文から作る</h1><p class="lead">単元の文法を習い終えたら、その単元の長文を練習します。どの長文も、その単元までに習う文法で書いてあります。英語が苦手な人は、「いちばん短い」の長文と、設定の目的「3ステップ読み」から始めるのがおすすめです。</p>
     <div class="unit-bar"><div class="seg" role="group" aria-label="学年">${[1, 2, 3].map((g) => `<button type="button" data-grade="${g}" aria-pressed="${st.grade === g}">中${g}</button>`).join('')}</div>
     <label>単元へ移動<select data-jump><option value="">選ぶ</option>${units.map((u) => `<option value="${u.id}">${no(u.id)}. ${esc(u.title)}</option>`).join('')}</select></label>
     <label>重点スキル<select data-focus><option value="">決めない</option>${SKILLS.filter((s) => s.id !== 'form' && s.id !== 'info' && s.id !== 'ref').map((s) => `<option value="${s.id}"${set.focus === s.id ? ' selected' : ''}>${s.label}</option>`).join('')}</select></label></div>
@@ -191,12 +227,12 @@ function editView() {
 }
 function historyView() {
   return `<h1>作ったプリント</h1><p class="lead">印刷したプリントの記録です。同じ問題・同じ並びで開けます（このブラウザーに100件まで）。</p>
-    ${history.length ? `<ul class="log">${history.map((h, i) => `<li><div><strong class="en">${esc(h.title)}</strong><small>${esc(h.at)}・No.${esc(h.seed)}</small></div><button type="button" class="btn small" data-reopen="${i}">同じプリントを開く</button><button type="button" class="link danger" data-forget="${i}">消す</button></li>`).join('')}</ul>` : '<p class="empty">まだありません。印刷すると、ここに残ります。</p>'}`;
+    ${history.length ? `<ul class="log">${history.map((h, i) => `<li><div><strong class="en">${esc(h.title)}</strong><small>${esc(h.at)}・No.${esc(h.seed)}${h.set?.steps ? '・3ステップ読み' : ''}</small></div><button type="button" class="btn small" data-reopen="${i}">同じプリントを開く</button><button type="button" class="link danger" data-forget="${i}">消す</button></li>`).join('')}</ul>` : '<p class="empty">まだありません。印刷すると、ここに残ります。</p>'}`;
 }
 /** 重点スキルの設問が、設定した問題数では出ていないとき（または長文にないとき）に知らせる。 */
 function focusNote() {
   const s = SKILLS.find((x) => x.id === set.focus), p = st.passage;
-  if (!s) return '';
+  if (!s || set.steps) return '';
   const all = Object.values(p.pool).flat().filter((c) => skillOf(p, c) === s.id), out = all.filter((c) => !st.picks[c.type].includes(c.key));
   if (!all.length) return `<p class="focus-note">この長文には「${s.label}」の設問がありません。</p>`;
   const types = [...new Set(out.map((c) => TYPES.find((t) => t.id === c.type).label))];
@@ -204,12 +240,12 @@ function focusNote() {
 }
 function paperView() {
   const { w } = st.built, p = st.passage, chosen = new Set(w.chosen.map((x) => x.en));
-  return `<div class="paper-bar"><div><h1 class="en">${esc(p.title)}</h1><p class="lead">問題にカーソルを合わせる（スマホはタップする）と「替える」「外す」が出ます。</p></div><button type="button" class="btn" data-do="reseed">問題をすべて替える</button></div>
+  return `<div class="paper-bar"><div><h1 class="en">${esc(p.title)}</h1><p class="lead">${set.steps ? '①〜③は別々の紙です。1日1枚ずつ配ることも、1回の授業で続けて使うこともできます。' : '問題にカーソルを合わせる（スマホはタップする）と「替える」「外す」が出ます。'}</p></div><button type="button" class="btn" data-do="reseed">問題をすべて替える</button></div>
     <details class="words-edit"${st.wordsOpen ? ' open' : ''}><summary>単語の意味を直す・外す<small>${w.found.length}語${w.unknown.length ? `（ほかに意味が登録されていない語 ${w.unknown.length}）` : ''}</small></summary>
       <p class="tip">意味は単語データから自動で付けています。本文での意味とちがうときは、ここで直してください。「出題中」はいまのプリントにのっている語です。</p>
       <div class="word-rows">${[...w.found, ...w.unknown.map((u) => ({ ...u, ja: '', none: true }))].map((x) => `<div class="word-row${w.off.has(x.en) ? ' off' : ''}"><label><input type="checkbox" data-word="${esc(x.en)}"${w.off.has(x.en) ? '' : ' checked'}${x.none ? ' disabled' : ''}><span class="en">${esc(x.en)}</span></label><input data-mean="${esc(x.en)}" value="${esc(x.ja.replace(/\n/g, ' '))}" aria-label="${esc(x.en)}の意味"${x.none ? ' placeholder="意味を入れると単語に加わります"' : ''}>${chosen.has(x.en) ? '<small>出題中</small>' : '<small></small>'}</div>`).join('')}</div></details>
-    ${focusNote()}
-    ${p.custom ? '<p class="tip check-note">この英文の「語形変化・空所補充・並べかえ・和訳」は自動で作っています。並べかえなどは別の答えも成り立つことがあるので、印刷の前に確かめて、合わない問題は「替える」「外す」で直してください。</p>' : ''}
+    ${focusNote()}${set.steps && !canStep(p) ? '<p class="focus-note">この英文には、1文ずつの日本語訳がありません。①は作れず、②③は問題なしになります。「直す」で、英文と同じ段落・同じ文の数の訳を入れると、すべて作れます。</p>' : ''}
+    ${p.custom && !set.steps ? '<p class="tip check-note">この英文の「語形変化・空所補充・並べかえ・和訳」は自動で作っています。並べかえなどは別の答えも成り立つことがあるので、印刷の前に確かめて、合わない問題は「替える」「外す」で直してください。</p>' : ''}
     <div class="pages"></div>`;
 }
 function mountPages() {
@@ -232,6 +268,7 @@ const step = (key, value, max, min = 0) => `<span class="step"><button type="but
 const seg = (name, value, options) => `<div class="seg full" role="group">${options.map(([v, l]) => `<button type="button" data-set="${name}" data-value="${v}" aria-pressed="${String(value) === String(v)}">${l}</button>`).join('')}</div>`;
 /** いまのプリントに実際に入っている数。 */
 function madeOf() {
+  if (set.steps) return `3ステップ読み・${st.built.steps.totals.reduce((n, x, i) => n + (set.stepOn[`s${i + 1}`] ? x : 0), 0)}問`;
   const { q, w, items } = st.built, on = set.sections, of = (n, want) => (n < want ? `${n} / ${want}` : n);
   return [on.reading && `読解${q.total}問`, on.vocab && `単語${of(w.chosen.length, set.vocabCount)}語`, on.grammar && `文法${of(items.length, set.grammarCount)}問`].filter(Boolean).join('・');
 }
@@ -246,15 +283,15 @@ function sideView() {
   }).join('');
   const nWords = p ? st.built.w.chosen.length : 0, nGram = p ? st.built.items.length : 0;
   return `<div class="side-scroll"><h2>プリントの設定</h2>
-    <section><h3>目的</h3><div class="purpose" role="group" aria-label="目的">${PRESETS.map((x) => `<button type="button" data-preset="${x.id}" aria-pressed="${preset === x}">${x.label}</button>`).join('')}</div><p class="tip">${preset?.note ?? '問題の数を自分で決めています'}</p></section>
-    <section><h3>入れるもの</h3>${SECTIONS.map(([id, l, n]) => `<label class="check"><input type="checkbox" data-section="${id}"${set.sections[id] ? ' checked' : ''}><span>${l}<small>${n}</small></span></label>`).join('')}<label class="check"><input type="checkbox" data-flag="skills"${set.skills ? ' checked' : ''}><span>読解スキル別の正解数<small>解答のページに、苦手を見つける表を足す</small></span></label></section>
-    <section><h3>用紙</h3>${seg('paper', set.paper, [['A4', 'A4'], ['B5', 'B5']])}<h4>紙の使い方</h4>${seg('space', set.space, SPACES.map(([v, l]) => [v, l]))}<p class="tip">${SPACES.find(([v]) => v === set.space)[2]}</p></section>
+    <section><h3>目的</h3><div class="purpose" role="group" aria-label="目的"><button type="button" class="wide" data-steps aria-pressed="${set.steps}">3ステップ読み<small>苦手な人はここから</small></button>${PRESETS.map((x) => `<button type="button" data-preset="${x.id}" aria-pressed="${preset === x}">${x.label}</button>`).join('')}</div><p class="tip">${set.steps ? STEP_NOTE : preset?.note ?? '問題の数を自分で決めています'}</p></section>
+    <section><h3>入れるもの</h3>${set.steps ? STEPS.map(([id, l, n]) => `<label class="check"><input type="checkbox" data-stepon="${id}"${set.stepOn[id] ? ' checked' : ''}><span>${l}<small>${n}</small></span></label>`).join('') : `${SECTIONS.map(([id, l, n]) => `<label class="check"><input type="checkbox" data-section="${id}"${set.sections[id] ? ' checked' : ''}><span>${l}<small>${n}</small></span></label>`).join('')}<label class="check"><input type="checkbox" data-flag="skills"${set.skills ? ' checked' : ''}><span>読解スキル別の正解数<small>解答のページに、苦手を見つける表を足す</small></span></label>`}</section>
+    <section><h3>用紙</h3>${seg('paper', set.paper, [['A4', 'A4'], ['B5', 'B5']])}${set.steps ? '' : `<h4>紙の使い方</h4>${seg('space', set.space, SPACES.map(([v, l]) => [v, l]))}<p class="tip">${SPACES.find(([v]) => v === set.space)[2]}</p>`}</section>
     <details class="more"${set.more ? ' open' : ''}><summary>くわしい設定</summary>
-    <section><h4>本文の中の問題</h4>${rows('本文の中の問題')}<h4>内容を読み取る問題</h4>${rows('内容を読み取る問題')}</section>
+    ${set.steps ? '' : `<section><h4>本文の中の問題</h4>${rows('本文の中の問題')}<h4>内容を読み取る問題</h4>${rows('内容を読み取る問題')}</section>
     <section><h3>準備</h3><div class="opt"><span>単語の数${small(p && set.sections.vocab && nWords < set.vocabCount ? `${nWords} / ${set.vocabCount}語（この長文で出せる数）` : '')}</span>${step('vocabCount', set.vocabCount, 40, 4)}</div>${seg('vocabMode', set.vocabMode, [['list', '意味をのせる'], ['test', '意味を書かせる']])}
-      <div class="opt"><span>文法の問題数${small(p && !p.units.length ? '単元が選ばれていません' : p && nGram < set.grammarCount ? `${nGram} / ${set.grammarCount}問（この単元で出せる数）` : '')}</span>${step('grammarCount', set.grammarCount, 20, 1)}</div></section>
+      <div class="opt"><span>文法の問題数${small(p && !p.units.length ? '単元が選ばれていません' : p && nGram < set.grammarCount ? `${nGram} / ${set.grammarCount}問（この単元で出せる数）` : '')}</span>${step('grammarCount', set.grammarCount, 20, 1)}</div></section>`}
     <section><h3>文字と本文</h3>${seg('size', set.size, [['s', '小'], ['m', '中'], ['l', '大']])}
-      <label class="check"><input type="checkbox" data-flag="lineNo"${set.lineNo ? ' checked' : ''}><span>行番号（5行ごと）</span></label><label class="check"><input type="checkbox" data-flag="notes"${set.notes ? ' checked' : ''}><span>本文の下に（注）</span></label><label class="check"><input type="checkbox" data-flag="timer"${set.timer ? ' checked' : ''}><span>読むのにかかった時間を書く欄</span></label></section>
+      <label class="check"><input type="checkbox" data-flag="lineNo"${set.lineNo ? ' checked' : ''}><span>行番号（5行ごと）</span></label><label class="check"><input type="checkbox" data-flag="notes"${set.notes ? ' checked' : ''}><span>本文の下に（注）</span></label>${set.steps ? '' : `<label class="check"><input type="checkbox" data-flag="timer"${set.timer ? ' checked' : ''}><span>読むのにかかった時間を書く欄</span></label>`}</section>
     <section><h3>プリント番号</h3><form class="seed" data-form="seed"><input name="seed" inputmode="numeric" value="${st.seed}" aria-label="プリント番号"><button class="btn small">この番号で作る</button></form><p class="tip">長文・設定・番号が同じなら、同じ問題になります。</p></section></details></div>
     <div class="side-foot">${!p ? '<p><span>長文を選ぶと印刷できます。</span></p>' : away ? `<p><span>前に選んだプリント（いまの画面とは別です）</span><b class="en">${esc(p.title)}</b></p>` : `<p><b class="en">${esc(p.title)}</b><span>${madeOf()}</span><span>全${pagesCount()}ページ（問題${pagesCount('q')}・解答など${pagesCount('a')}）</span></p>`}
       ${away ? '<button type="button" class="btn big" data-tab="paper">前のプリントを開く</button>' : `${st.tab === 'pick' ? `<button type="button" class="btn primary big" data-tab="paper"${p ? '' : ' disabled'}>プリントを確認する</button>` : ''}
@@ -279,7 +316,7 @@ function print(group) {
   document.title = `${p.title}_${{ q: '問題', a: '解答' }[group] ?? 'プリント'}_${st.seed}`.replace(/[\\/:*?"<>|]/g, '');
   printing = true;
   const entry = { pid: p.id, title: p.title, seed: st.seed, picks: st.picks, gpicks: st.gpicks, mc: st.oldOrder ? 0 : 2, set: structuredClone(set), at: new Date().toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' }) };
-  const same = (h) => h.pid === entry.pid && h.seed === entry.seed && JSON.stringify([h.picks, h.gpicks]) === JSON.stringify([entry.picks, entry.gpicks]);
+  const same = (h) => h.pid === entry.pid && h.seed === entry.seed && !!h.set?.steps === !!entry.set.steps && JSON.stringify([h.picks, h.gpicks]) === JSON.stringify([entry.picks, entry.gpicks]);
   history = [entry, ...history.filter((h) => !same(h))].slice(0, 100);
   store.set('history', history);
   window.print();
@@ -303,7 +340,8 @@ root.addEventListener('click', (ev) => {
   else if (d.delete) removeCustom(d.delete);
   else if (d.reopen) reopen(history[d.reopen]);
   else if (d.forget) { history.splice(Number(d.forget), 1); store.set('history', history); draw(); }
-  else if (d.preset) { const x = PRESETS.find((p) => p.id === d.preset); set.counts = { ...x.counts }; set.timer = !!x.timer; update(); }
+  else if ('steps' in d) { set.steps = true; update(); }
+  else if (d.preset) { set.steps = false; const x = PRESETS.find((p) => p.id === d.preset); set.counts = { ...x.counts }; set.timer = !!x.timer; update(); }
   else if (d.set) { set[d.set] = d.value; update(); }
   else if (d.step) {
     const by = Number(d.by);
@@ -339,6 +377,7 @@ root.addEventListener('change', (ev) => {
   if ('jump' in d) document.getElementById(`unit-${t.value}`)?.scrollIntoView();
   else if ('focus' in d) { set.focus = t.value; CONTENT.forEach((k) => { delete st.picks[k]; }); update(); $('[data-focus]').focus(); }
   else if (d.section) { set.sections[d.section] = t.checked; update(); }
+  else if (d.stepon) { set.stepOn[d.stepon] = t.checked; update(); }
   else if (d.flag) { set[d.flag] = t.checked; update(); }
   else if (d.word || d.mean) {
     const e = (edits[st.passage.id] ??= { off: [], ja: {} });
@@ -381,7 +420,7 @@ function removeCustom(id) {
 }
 function reopen(h) {
   if (!load(h.pid)) return toast('この英文は削除されています');
-  Object.assign(set, { timer: false, space: 'normal', focus: '', skills: false }, structuredClone(h.set), { more: set.more });
+  Object.assign(set, { timer: false, space: 'normal', focus: '', skills: false, steps: false }, structuredClone(h.set), { more: set.more });
   store.set('settings', set);
   choose(h.pid, { seed: h.seed, picks: h.picks, gpicks: h.gpicks, oldOrder: !h.mc });
   st.tab = 'paper';

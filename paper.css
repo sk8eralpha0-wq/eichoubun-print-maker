@@ -92,3 +92,18 @@
 /* 読解スキル別の正解数 */
 .sheet .skills{border:1px solid #888;border-radius:1mm;padding:1.5mm 3mm;margin-top:3mm;font-size:.88em;line-height:1.35}.sheet .skills ul{list-style:none;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 5mm}.sheet .skills li{display:flex;justify-content:space-between;align-items:flex-end;gap:2mm;border-bottom:1px solid #bbb;padding:.8mm 0;min-height:7mm}.sheet .skills small{display:block;font-size:.82em;color:#444}.sheet .skills i{font-style:normal;white-space:nowrap}
 .paper-B5 .sheet .skills ul{grid-template-columns:1fr 1fr}.sheet.save .skills{margin-top:1.5mm;padding:.6mm 2mm;font-size:.8em}.sheet.save .skills li{padding:.2mm 0;min-height:0}
+/* 3ステップ読み */
+.sheet .part .en{font-size:1.1em}
+.sheet .guide{line-height:1.6;margin-bottom:3mm}
+.sheet .bite{display:grid;grid-template-columns:6mm 1.15fr 1fr;gap:3mm;padding:1.1mm 0;line-height:1.5;border-bottom:1px dotted #bbb}.sheet .bite.first{border-top:1.2px solid #333;margin-top:3mm}
+.sheet .bite>i,.sheet .chunk>i{font:normal 13pt/1.2 "Hiragino Sans",sans-serif}
+.sheet .hole{display:flex;align-items:center;gap:2mm}.sheet .hole .ox{height:6mm}
+.sheet .cards-ja{list-style:none;border:1px solid #777;border-radius:1mm;padding:1.4mm 3mm!important;margin:1.6mm 0 0 9mm!important;line-height:1.5}.sheet .cards-ja li{display:flex;gap:2.5mm}.sheet .cards-ja b{font-weight:600}
+.sheet .chunk{display:grid;grid-template-columns:6mm 1fr;gap:3mm;margin-top:5mm}.sheet .chunk p.en{font-size:calc(var(--en) + 1pt);line-height:1.95}.sheet .chunk em{font-style:normal;font-weight:700;color:#555;font-family:"Hiragino Sans",sans-serif;font-size:.85em}
+.sheet .hintbox{font-size:.86em;line-height:1.75;color:#222}.sheet .hintbox b{border:1px solid #777;border-radius:1mm;padding:0 1.5mm;margin-right:2mm;font-size:.9em}.sheet .hintbox .nb{white-space:normal;display:inline-block}
+.sheet .pick{margin:1.5mm 0 0 9mm}.sheet .pick>p{display:flex;align-items:center;gap:2mm}.sheet .pick .ox{margin-left:auto;height:6mm}.sheet .pick .cards-ja{margin:1mm 0 0!important}
+.sheet .laps{border:1px solid #888;border-radius:1mm;padding:1.5mm 3mm;margin-bottom:3mm;display:flex;flex-wrap:wrap;gap:1mm 6mm;font-size:.92em}.sheet .laps small{width:100%;font-size:.88em}
+.sheet .laps u,.sheet .look u{display:inline-block;width:9mm;border-bottom:1px solid #333;text-decoration:none}
+.sheet .q>.cards-ja{margin:0 0 0 3mm!important}.sheet .flow{display:flex;align-items:center;gap:3mm;margin:2.5mm 0 0 3mm!important}.sheet .flow i{font-style:normal}
+.sheet .look{display:flex;flex-wrap:wrap;gap:1mm 6mm;margin-top:5mm;border-top:1.2px solid #333;padding-top:2mm;font-size:.92em}.sheet .look small{font-size:.86em}
+.sheet.tight .guide{margin-bottom:1.5mm;line-height:1.45}.sheet.tight .bite{padding:.5mm 0;line-height:1.38}.sheet.tight .bite.first{margin-top:1.8mm}.sheet.tight .cards-ja{padding:.8mm 3mm!important;margin-top:1mm!important;line-height:1.4}.sheet.tight .chunk{margin-top:3mm}.sheet.tight .chunk p.en{line-height:1.7}.sheet.tight .hintbox{line-height:1.55}.sheet.tight .look{margin-top:2.5mm;padding-top:1.2mm}.sheet.tight .laps{margin-bottom:1.5mm}.sheet.tight[class*=sheet-step] .passage{line-height:1.8}
