@@ -105,6 +105,7 @@ Taku: You {f:are|be} OK, Ben. :: タク：だいじょうぶですよ、ベン�
 Q Taku, are you in the art club? :: Yes, I am.
 Q Ben, are you from Canada? :: No, I am not.
 J タクは最後に、ベンに何と言ってはげましていますか。「〜ではない。」の形で書きなさい。 :: ひとりではない。
+J タクの最後の言葉を聞いて、ベンはどのような気持ちになったと考えられますか。 :: （例）ほっとした。うれしくなった。 :: You are not alone. I am your friend now.
 ! nervous=緊張して; alone=ひとりで
 
 @g1-u02
@@ -252,6 +253,7 @@ I {f:am|be} happy with my family. :: 私は家族といて幸せです。
 Q Is Kenji tall? :: Yes, he is.
 Q Who is Sora? :: He is the writer's brother.
 J 白い犬のように見えたものは、本当は何でしたか。 :: 白いセーターを着た祖父。
+J ソラのかばんがもう用意してあるのは、なぜだと考えられますか。 :: （例）学校に行くのを楽しみにしているから。 :: He is not a student, but his school bag is ready.
 ! photo=写真; sweater=セーター
 
 # 2 :: Who Is She? :: 彼女はだれですか :: 会話 :: g1-u02
@@ -284,6 +286,7 @@ Aya: You {f:are|be} funny, Leo! :: アヤ：あなたはおもしろいですね
 Q Is Ms. Kato from Okinawa? :: Yes, she is.
 Q Is Mr. Kato a teacher? :: No, he is not.
 J 加藤先生について、アヤが話していることを2つ書きなさい（先生であること以外）。 :: （例）沖縄の出身であること。歌がじょうずであること。
+J アヤがレオに "You are funny" と言ったのは、なぜだと考えられますか。 :: レオが、ギターケースをかばんだと思っていたから。 :: It is not his bag, but it is her guitar case.
 ! husband=夫
 
 # 3 :: A Boy from Kenya :: ケニアから来た男の子 :: 人物紹介 ::
@@ -310,6 +313,7 @@ She is on the track! :: 彼女はトラックの上にいます。
 Q Is Grace a fast runner? :: Yes, she is.
 Q Is David from America? :: No, he is not.
 J グレースの夢は何ですか。 :: オリンピックの金メダル。
+J グレースは今、何をしていると考えられますか。 :: 走る練習。 :: She is a fast runner. / She is on the track!
 ! track=（競走用の）トラック; medal=メダル
 ~ hot=からい; great=すばらしい
 
@@ -338,6 +342,7 @@ He is my hero. :: 彼は私のヒーローです。
 Q Is the man tall? :: Yes, he is.
 Q Is his bag new? :: No, it is not.
 J 男性は、どこでピエロをしていますか。 :: 子ども病院。
+J 筆者が男性を "my hero" と言っているのは、なぜだと考えられますか。 :: （例）病気の子どもたちを笑顔にしているから。 :: He is a clown at the children's hospital.
 ! clown=ピエロ; hospital=病院
 
 @g1-u04
@@ -456,6 +461,7 @@ Woman: I love comics! :: 女性：まんがは大好きです。
 Q What is the small box? :: It is a music box.
 Q Jun, do you know the song? :: Yes, I do.
 J ジュンは、500円のかわりに何を出しましたか。 :: 300円とまんが本。
+J 最後に、女性が品物をジュンにゆずったのは、なぜだと考えられますか。 :: 大好きなまんが本をもらえるのが、うれしかったから。 :: I love comics!
 ! comic=まんが
 
 @g1-u05
@@ -508,6 +514,7 @@ We love Fridays. :: 私たちは金曜日が大好きです。
 Q Are the tomatoes sweet? :: Yes, they are.
 Q Do the students have any flowers now? :: No, they do not.
 J 子どもたちは、トマトを食べたあとに何をしますか。 :: 手を洗って、歌を歌う。
+J 子どもたちの顔が赤くなったのは、なぜだと考えられますか。 :: 赤いトマトの汁が顔についたから。 :: They eat many tomatoes, and their faces are red, too.
 ! kindergarten=幼稚園; rose=バラ
 
 # 3 :: What Do You Need? :: 何がいりますか :: 会話 :: g1-u04
@@ -540,6 +547,7 @@ Rina: Those {v:men} are like children! :: リナ：その男の人たちは子�
 Q Do they have any eggs? :: Yes, they do.
 Q Are the guests children? :: No, they are not.
 J リナは、客の男の人たちについて何と言っていますか。 :: 子どもみたいだ。
+J お母さんが "We need a lot of food." と言ったのは、なぜだと考えられますか。 :: 体の大きな男の人が何人も来て、たくさん食べそうだから。 :: they are six big men!
 ! guest=客; strawberry=いちご
 
 # 4 :: My Treasure Box :: 私の宝箱 :: 作文 :: g1-u02
@@ -566,6 +574,7 @@ These {f:are|be} my real treasures. :: これらが私の本当の宝物です�
 Q Are Kana and the writer good friends? :: Yes, they are.
 Q Do they live in the same town now? :: No, they do not.
 J 筆者とカナは、今どのようにして連絡を取り合っていますか。 :: 手紙を書き合っている。
+J 6歳のころ、筆者とカナはどのような所に住んでいたと考えられますか。 :: 同じ町。 :: we do not live in the same town now
 ! treasure=宝物; coin=コイン; different=ちがう; each other=おたがいに
 
 @g1-u06
@@ -593,6 +602,7 @@ Does your town have a {v:shop} like this? :: あなたの町に、このよう�
 Q Does the grandfather get up at five? :: Yes, he does.
 Q Does he use a computer? :: No, he does not.
 J 女の子の自転車には、どのような問題がありましたか。 :: 変な音がすること。
+J 祖父は、仕事をするうえで何を大切にしていると考えられますか。 :: （例）お金をもうけることよりも、人の役に立つこと。 :: No, it is free. / he has a lot of friends
 ! strange=変な; oil=油; expensive=高い; free=無料の
 
 # 2 :: A Day of a Zoo Keeper :: 飼育員の1日 :: 仕事 :: g1-u05
@@ -618,6 +628,7 @@ She loves her {v:job}. :: 彼女は自分の仕事が大好きです。
 Q Does Hana like bananas? :: Yes, she does.
 Q Does Ms. Mori like her job? :: Yes, she does.
 J 男の子の、寝ることについての悩みは何ですか。 :: 10時間寝ても、いつもねむいこと。
+J 男の子の言葉を聞いて、森さんが笑ったのは、なぜだと考えられますか。 :: たくさん寝ているのに、いつもねむいと言ったのがおかしかったから。 :: I sleep for ten hours, and I am always sleepy!
 ! take care of=～の世話をする; grass=草; sleepy=ねむい
 
 # 3 :: My Sister Does Not Talk in the Morning :: 朝は話さない姉 :: 家族 :: g1-u04
@@ -643,6 +654,7 @@ I like my sister at night. :: 私は夜の姉が好きです。
 Q Does Kaho eat breakfast? :: No, she does not.
 Q Does Kaho help her mother? :: Yes, she does.
 J 母が心配しているのは、なぜですか。 :: カホが朝食を食べないから。
+J カホが朝、話をしないのは、なぜだと考えられますか。 :: 寝るのがおそくて、朝はまだねむいから。 :: She goes to bed at one
 ! worry=心配する; person=人
 ~ mean=意味する
 
@@ -669,6 +681,7 @@ At nine, Mr. Oka {v:closes} the restaurant. :: 9時に、岡さんはレスト�
 Q Does Nyan sing? :: Yes, it does.
 Q Does Nyan walk? :: No, it does not.
 J ニャンが重い料理を運ぶおかげで、岡さんはどうなりますか。 :: お客さんのための時間がふえる。
+J 岡さんは、ニャンのことをどのように思っていると考えられますか。 :: いっしょに働く、大切な仲間。 :: Nyan carries heavy dishes, and I have more time for my customers. / Good night, Nyan
 ! wheel=車輪; electricity=電気; customer=客; heavy=重い
 
 @g1-u07
@@ -695,6 +708,7 @@ The girl is happy, and her mother is happy, too. :: 女の子はうれしそう�
 Q Does the girl speak loudly? :: Yes, she does.
 Q Is Mr. Ueda's bread cheap? :: No, it is not.
 J 上田さんは、パンをどのように袋に入れますか。 :: （ほほえんで、）ていねいに入れる。
+J 女の子がこの店によく来るのは、なぜだと考えられますか。 :: パンがおいしく、上田さんの笑顔があたたかいから。 :: it is really good / his smile is warm
 ! cheap=安い; loudly=大きな声で
 
 # 2 :: The Slow Runner :: 足のおそいランナー :: 学校生活 :: g1-u06
@@ -746,6 +760,7 @@ She {f:remembers|remember} everything clearly. :: 彼女は何でもはっきり
 Q Is the umbrella new? :: No, it is not.
 Q Does Fumi remember everything clearly? :: Yes, she does.
 J そのかさは、もともとだれからだれへの贈り物でしたか。 :: フミの夫からフミへの贈り物。
+J 友達に "so old" と言われても、筆者がこのかさを使い続けているのは、なぜだと考えられますか。 :: 家族の思い出がつまった、大切なかさだから。 :: this umbrella is very important to my family
 ! great-grandmother=ひいおばあさん; clearly=はっきりと; softly=静かに
 
 # 4 :: The Little Blue House :: 小さな青い家 :: 物語 :: g1-u06
@@ -773,6 +788,7 @@ Now I {v:often} visit the little blue house. :: 今、私はよくその小さ�
 Q Is the house old? :: Yes, it is.
 Q Does the man live in the blue house? :: Yes, he does.
 J 男の人は、何がほしいと言っていますか。 :: よいご近所さん（隣人）。
+J 子どもたちがこの家の近くを急いで通るのは、なぜだと考えられますか。 :: 家に住む男の人を、こわいと思っているから。 :: He wears a long black coat and never smiles.
 ! knock=ノックする; neighbor=近所の人; surprisingly=おどろくほど
 ~ rose=rose:バラ
 
@@ -799,6 +815,7 @@ Then the {v:bell} rings, and we run to our classroom. :: それからベルが�
 Q Does the bird sing? :: Yes, it does.
 Q Do the students eat lunch on the roof on sunny days? :: Yes, they do.
 J 理科の先生は、野生の鳥について何と言っていますか。 :: 自分で食べ物を見つける。
+J 鳥がみんなの昼食のほうを見ているのは、なぜだと考えられますか。 :: （例）自分も食べたいと思っているから。 :: looks at our rice balls
 ! roof=屋上; grape=ブドウ; wild=野生の; by themselves=自分たちで
 
 # 2 :: The 7:15 Bus :: 7時15分のバス :: 日常 :: g1-u06
@@ -823,6 +840,7 @@ I want a job {v:like} that. :: 私もあのような仕事がしたいです。
 Q Does the writer go to school by train? :: No, the writer does not.
 Q Is Koro a guide dog? :: Yes, he is.
 J 8時前の町とコロの様子を、それぞれ書きなさい。 :: 町はさわがしいが、コロは落ち着いている。
+J 最後の文から、筆者は将来どのような仕事をしたいと考えられますか。 :: 困っている人を助ける仕事。 :: The dog works for the woman
 ! guide dog=盲導犬; noisy=さわがしい; calm=落ち着いた
 
 # 3 :: Tea or Coffee? :: 紅茶、それともコーヒー :: 会話 :: g1-u04
@@ -854,6 +872,7 @@ Clerk: He {v:comes} here for your songs every Saturday. :: 店員：毎週土曜
 Q Does Nana's father play the piano? :: Yes, he does.
 Q Is the table by the window free? :: Yes, it is.
 J お年寄りの男性は、何のために毎週この店に来ますか。 :: ナナと父の歌を聞くため。
+J 店の人は、はじめ、ナナたちについて何に気づいていなかったと考えられますか。 :: いつもこの店で歌っている2人だということ。 :: Oh, you are the Saturday singers!
 ! seat=席; free=あいている
 
 # 4 :: Two Clocks on the Wall :: 壁の2つの時計 :: 家族 :: g1-u06
@@ -880,6 +899,7 @@ Good night, Japan, {v:and} good afternoon, London! :: おやすみ、日本。�
 Q Does the family have two clocks in the kitchen? :: Yes, they do.
 Q Does the sister live in Japan now? :: No, she does not.
 J 家族は、いつ姉に電話をしますか。 :: 夕食のあと。
+J お母さんが夕方に右の時計を見るのは、なぜだと考えられますか。 :: はなれて暮らす姉が、今何をしているかを知りたいから。 :: Your sister is on the way to school now.
 
 @g1-u09
 # 1 :: Whose Pen Is This? :: このペンはだれのもの :: 学校生活 :: g1-u06
@@ -908,6 +928,7 @@ Her smile is {v:bright}, and I am happy, too. :: 彼女の笑顔は明るく、�
 Q Is the pen Ryo's? :: No, it is not.
 Q Does Mr. Tani have many pens? :: Yes, he does.
 J クミの父は、いつクミにペンをあげますか。 :: 毎年の誕生日。
+J ペンの持ち主が "This is very important to me." と言ったのは、なぜだと考えられますか。 :: はなれて暮らす父がくれたペンで、父への手紙にも使うから。 :: My father lives in another city, and I write letters to him with it.
 ! maybe=もしかしたら; another=別の
 
 # 2 :: Our Math Teacher :: 私たちの数学の先生 :: 人物紹介 :: g1-u06
@@ -934,6 +955,7 @@ Both are hard jobs, and I respect {r:her|リー先生}. :: どちらも大変な
 Q Does Ms. Lee have two sons? :: Yes, she does.
 Q Are her tests easy for the writer? :: No, they are not.
 J リー先生が「難しい」と言っているのは、だれのことですか。 :: 2人の息子。
+J リー先生が筆者に "Why do you think so?" と聞くのは、なぜだと考えられますか。 :: 筆者に、自分の力で考えてほしいから。 :: She never gives the answer to me.
 ! both=両方; respect=尊敬する
 
 # 3 :: My Brother's Room and Mine :: 兄の部屋とぼくの部屋 :: 家族 :: g1-u08
@@ -959,6 +981,7 @@ Now {o:my mother looks at him} with angry {v:eyes}. :: 今、母は怒った目�
 Q Is the writer's room clean? :: No, it is not.
 Q Does the brother have a secret? :: Yes, he does.
 J 兄の秘密とは何ですか。 :: 夜、自分の古い物を弟（筆者）の部屋に置いていること。
+J 母は、兄と話して、どのようなことに気づいたと考えられますか。 :: 筆者の部屋がちらかっているのは、兄のせいでもあること。 :: your room is a good box for me
 ! secret=秘密; floor=床
 
 # 4 :: A Song for Them :: 彼らのための歌 :: 音楽 :: g1-u06
@@ -984,6 +1007,7 @@ Saturday is my favorite {v:day}. :: 土曜日は私の大好きな日です。
 Q Does the woman's husband like the song? :: Yes, he does.
 Q Is Saturday the writer's favorite day? :: Yes, it is.
 J 筆者は、何が「私たちへの贈り物」だと言っていますか。 :: 老人ホームの人たちの話。
+J 女性が "This song is ours." と言うのは、なぜだと考えられますか。 :: （例）夫との思い出がある歌だから。 :: Her husband loves the song, too.
 ! old people's home=老人ホーム; favorite=大好きな
 
 @g1-u10
@@ -1022,6 +1046,7 @@ Sara: Both! :: サラ：両方です。
 Q How old is Sara's uncle? :: He is sixty (years old).
 Q Where does Sara's family go on Christmas? :: They go to the beach.
 J サラの国のクリスマスが日本とちがう点を、1つ書きなさい。 :: （例）季節が夏であること。／庭でごちそうを食べること。／浜辺へ行くこと。
+J 2人が話しているとき、大阪の季節は何だと考えられますか。理由も書きなさい。 :: 冬。シドニーが今、暑い夏だから。 :: It is hot and sunny. Christmas is in summer here
 ! beard=あごひげ; beach=浜辺; both=両方
 
 # 2 :: Who Is the Quiet Helper? :: 静かな助っ人はだれ :: 物語 :: g1-u06
@@ -1051,6 +1076,7 @@ From that day, {r:we|筆者とユウト} {v:clean} the room together. :: その�
 Q Whose brother is in the writer's class? :: Yuto's brother is.
 Q How is the classroom in the morning? :: It is clean.
 J ユウトが教室をそうじしているのは、なぜですか。 :: 体の弱い弟がそのクラスにいて、ほこりが弟の体に悪いから。
+J "And now I have you!" という言葉には、どのような気持ちがこめられていると考えられますか。 :: （例）いっしょにそうじをする仲間ができて、うれしいという気持ち。 :: From that day, we clean the room together.
 ! cloth=ふきん; dust=ほこり; weak=弱い
 
 # 3 :: How Do Animals Sleep? :: 動物はどうやって眠る :: 科学 :: g1-u06
@@ -1080,6 +1106,7 @@ You do not need your phone! :: スマートフォンは必要ありません。
 Q How long do koalas sleep? :: They sleep for about twenty hours (a day).
 Q How do horses sleep? :: They (often) sleep on their feet.
 J コアラが長い時間眠るのは、なぜですか。 :: 葉しか食べず、葉からはあまりエネルギーがとれないから。
+J もしイルカの脳がすべて同時に眠ってしまったら、どうなると考えられますか。 :: 泳いだり、息をしたりできなくなる。 :: The other half works, and the dolphin swims and breathes.
 ! leaves=leaf（葉）の複数形; energy=エネルギー; brain=脳; breathe=呼吸する; danger=危険
 ~ leaves=leaf:葉; feet=足
 
@@ -1121,6 +1148,7 @@ Paul: It is his birthday picture. :: ポール：誕生日の写真なんです�
 Q What color is Paul's phone? :: It is black.
 Q Whose dog is Taco? :: He is Paul's (dog).
 J 犬がぼうしをかぶっているのは、なぜですか。 :: 誕生日の写真だから。
+J ポールが話していないのに、警官が犬の鼻の大きさを知っていたのは、なぜだと考えられますか。 :: とどいた電話の画面の写真を見ていたから。 :: He has a big nose
 ! officer=警官; spell=つづる; screen=画面
 
 @g1-u11
@@ -1151,6 +1179,7 @@ Tell your friends about it, and come again! :: 友達にそのことを話して
 Q What does the woodpecker make in the tree? :: It makes a hole.
 Q Do many animals live in the forest? :: Yes, they do.
 J ガイドが「しないでください」と言っていることを2つ書きなさい。 :: （例）花をつむこと。ごみを残すこと。／木に近づくこと。
+J ガイドが "Be quiet" と言ったのは、なぜだと考えられますか。 :: 動物をおどろかせず、森の音を聞けるようにするため。 :: Many small animals live in this forest. / use your ears
 ! woodpecker=キツツキ; bill=くちばし; hole=穴; trash=ごみ; insect=虫
 ~ bill=くちばし; wind=風
 
@@ -1233,6 +1262,7 @@ Mom :: ママより
 Q Where are the rice balls? :: They are on the table.
 Q What time does the grandfather come? :: He comes at three.
 J 母は、皿を洗うときに何に気をつけるように言っていますか。 :: お気に入りのカップを割らないこと。
+J お母さんが "Don't talk about his hair" と書いたのは、なぜだと考えられますか。 :: （例）祖父が、髪のことを気にしているから。 :: be nice
 ! note=メモ; favorite=お気に入りの; joke=じょうだん
 
 @g1-u12
@@ -1260,6 +1290,7 @@ For dogs, a hard job is a fun {v:game}. :: 犬にとって、大変な仕事は�
 Q Can Lucky read? :: No, he cannot.
 Q Where does Lucky work? :: He works at a (big) airport.
 J 病気の人を助ける犬は、何をにおいで感じることができますか。 :: 人の体の変化。
+J 伊藤さんが "I can't work without him." と言ったのは、なぜだと考えられますか。 :: 人にはわからないにおいを、ラッキーがかぎ分けてくれるから。 :: a dog can smell each egg in the cake!
 ! partner=相棒; trainer=訓練士; dangerous=危険な; without=〜なしで
 ~ lucky=-; smell=においがわかる; change=変化
 
@@ -1313,6 +1344,7 @@ Come to our {v:festival}, and feel our drums! :: 私たちのお祭りに来て�
 Q Can Naoki hear the sound? :: No, he cannot.
 Q What does Naoki put on the drum? :: He puts his hand on it.
 J ナオキは、太鼓について何と言っていますか。 :: だれにでも話しかけることができる。
+J 筆者は最後の文で、どのような人に来てほしいと思っていると考えられますか。 :: （例）年れいや、音が聞こえるかどうかに関係なく、すべての人。 :: The drum can speak to everyone.
 ! perfectly=完ぺきに; festival=祭り; body=体
 
 @g1-u13
@@ -1342,6 +1374,7 @@ Please come and {v:join} us! :: みなさんも来て、参加してください
 Q Are many people picking up trash? :: Yes, they are.
 Q How many people are helping the boy? :: Five people are.
 J 人々は、ごみ拾いに何を使っていますか。 :: 手袋と大きな袋。
+J 少し前まで、この川はどのような様子だったと考えられますか。 :: ごみでよごれていて、魚があまりいなかった。 :: small fish are coming back to the clean river
 ! report=中継する、伝える; trash=ごみ; clap=拍手する; pull=引っぱる; join=参加する
 
 # 2 :: On the Phone with Dad :: 父との電話 :: 会話 :: g1-u10
@@ -1404,6 +1437,7 @@ They are enjoying their quiet {v:bath}. :: 静かなおふろを楽しんでい�
 Q Where is Julia from? :: She is from France.
 Q Is it snowing? :: Yes, it is.
 J ジュリアがほほえんでいるのは、なぜですか。 :: お年寄りのサルが、自分の祖父のように眠っているから。
+J 手が冷たいのに、ジュリアがサルたちのそばに立ち続けているのは、なぜだと考えられますか。 :: サルの様子がおもしろくて、夢中になっているから。 :: she is taking many pictures
 ! hot spring=温泉; photographer=写真家; snowball=雪玉
 
 # 4 :: The School at Five O'Clock :: 5時の学校 :: 学校生活 :: g1-u08
@@ -1430,6 +1464,7 @@ Your mother is {v:waiting}." :: お母さんが待っているよ」と言いま
 Q Where is Saki? :: She is in the art room.
 Q Are the basketball players running? :: Yes, they are.
 J ミキは、何のために友達のことを書いていますか。 :: 学校新聞のため。
+J ミキが "One more minute, please!" と言ったのは、なぜだと考えられますか。 :: 学校新聞の記事を、もう少し書きたかったから。 :: I am writing about my friends for the school newspaper.
 ! brass band=吹奏楽部; gym=体育館; newspaper=新聞; be over=終わる
 ~ painting=paint:（絵の具で）かく; over=終わって
 
@@ -1459,6 +1494,7 @@ The next Sunday, I played a song about the sea for her. :: 次の日曜日、私
 Q Did the writer take the wrong bus? :: Yes, the writer did.
 Q What did the writer see from the bus window? :: The writer saw the sea.
 J 先生が言った「今日のレッスン」とは、何をすることですか。 :: 波の音を10分間聞くこと。
+J バスの窓の外を見たとき、筆者は何に気づいたと考えられますか。 :: 乗るバスをまちがえたこと。 :: My piano teacher does not live near the sea!
 ! wrong=まちがった; wave=波; get off=降りる
 ~ call=電話する
 
@@ -1487,6 +1523,7 @@ Hana held the shell to her ear. :: ハナは貝がらを耳にあてました。
 Q When did Hana write the letter? :: She wrote it two years ago.
 Q How old is Kai? :: He is ten (years old).
 J カイの祖母が手紙を読んだのは、なぜですか。 :: カイは日本語がわからなかったから。
+J カイの祖母が泣いて、ほほえんだのは、なぜだと考えられますか。 :: 日本語の手紙を読んで、ふるさとの日本をなつかしく思ったから。 :: She came from Japan sixty years ago.
 ! shell=貝がら; island=島; threw=throw（投げる）の過去形; nobody=だれも〜ない
 
 # 3 :: My First Curry :: はじめてのカレー :: 日常 :: g1-u11
@@ -1539,6 +1576,7 @@ After twenty years, Musa had a big {v:forest}. :: 20年後、ムサには大き�
 Q When did the rain come? :: It came in June.
 Q Did the people come back to the village? :: Yes, they did.
 J ムサがほった穴は、雨のあと、どのような役に立ちましたか。 :: 水をためて、そこから木が育った。
+J 人々がムサに "Why do you work for nothing?" と聞いたのは、なぜだと考えられますか。 :: かたくかわいた土地に、木が育つとは思えなかったから。 :: He made many small holes in the hard ground.
 ! village=村; hole=穴; ground=地面; seed=種; brought=bring（持ってくる）の過去形
 ~ leaves=leaf:葉; come in=-; way=やり方
 
@@ -1645,6 +1683,7 @@ The pages were yellow, but his pictures of flowers were still beautiful. :: ペ�
 Q When was Mr. Hara a student at the school? :: He was a student there seventy years ago.
 Q Were the classrooms cold in winter? :: Yes, they were.
 J 原さんが「先生が私たちの本だった」と言ったのは、なぜですか。 :: 本があまりなく、（星や花など）何でも知っている先生から学んだから。
+J 原さんは子どものころ、どのように学んでいたと考えられますか。 :: 自分で花の絵をかくなど、熱心に学んでいた。 :: his pictures of flowers were still beautiful
 ! favorite=大好きな; subject=教科; long ago=昔
 
 @g1-u16
@@ -1708,6 +1747,7 @@ The people around her were not looking at their phones then. :: そのとき、�
 Q Who was drawing on the train? :: An old man was.
 Q Was the baby laughing in the picture? :: Yes, she was.
 J 絵のとおりになったことを、1つ書きなさい。 :: （例）お母さんが歌ったこと。／まわりの人が歌を聞いた（電話を見なくなった）こと。
+J 男性は、お母さんにどのような気持ちを伝えたかったと考えられますか。 :: （例）つかれているお母さんを、元気づけたいという気持ち。 :: her mother was very tired / the baby was laughing
 ! draw=（線で絵を）かく; get off=降りる; began=begin（始める）の過去形
 
 # 4 :: Snow on the Stage :: 舞台の雪 :: 学校生活 :: g1-u15
@@ -1762,6 +1802,7 @@ You only need a box and a good {v:idea}. :: 箱が1つと、よい考えがあ�
 Q Is there a clerk in the museum? :: No, there is not.
 Q What was the woman doing in the box yesterday? :: She was reading a letter.
 J 筆者は、博物館を作るのに何が必要だと言っていますか。 :: 箱1つと、よい考え。
+J 女性の目になみだがあったのは、なぜだと考えられますか。 :: 孫が書いてくれた手紙を読んで、うれしかったから。 :: My granddaughter wrote this
 ! shelves=shelf（たな）の複数形; clerk=係の人; tear=涙; granddaughter=孫娘; building=建物
 
 # 4 :: A Hole in the Wall :: 壁の穴 :: 物語 :: g1-u16
