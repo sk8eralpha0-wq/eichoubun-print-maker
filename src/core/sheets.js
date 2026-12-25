@@ -114,7 +114,7 @@ function answerText(type, i) {
   if (type === 't') return i.ja ? esc(i.ja) : `${none} ${en(i.text)}`;
   if (type === 'tf') return `<b class="big">${i.ok ? '○' : '×'}</b>${i.note ? `<small>${esc(i.note)}</small>` : ''}`;
   if (type === 'mc') return `<b class="big">${i.answer}</b>${hasJa(i.options[0]) ? esc(i.options[0]) : en(i.options[0])}`;
-  return i.a ? (hasJa(i.a) ? esc(i.a) : en(i.a)) : none;
+  return i.a ? `${hasJa(i.a) ? esc(i.a) : en(i.a)}${i.clue ? `<small>手がかり：${esc(i.clue)}</small>` : ''}` : none;
 }
 /** 丸つけのあとに、スキルごとの正解数を書く表。 */
 const skillBlock = (rows) => block(`<div class="skills"><b>読解スキル別の正解数</b><ul>${rows.map((r) => `<li><span>${r.label}<small>${r.items.join('・')}</small></span><i>／${r.count}</i></li>`).join('')}</ul></div>`);

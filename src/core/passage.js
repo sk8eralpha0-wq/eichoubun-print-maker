@@ -35,7 +35,7 @@ function finish(passage, paras) {
   (passage.tf ?? []).forEach(([q, ok, note], n) => pool.tf.push({ type: 'tf', key: `tf:${n}`, q, ok: !!ok, note: note ?? '' }));
   (passage.mc ?? []).forEach(([q, options], n) => pool.mc.push({ type: 'mc', key: `mc:${n}`, q, options }));
   (passage.qa ?? []).forEach(([q, a], n) => pool.qa.push({ type: 'qa', key: `qa:${n}`, q, a }));
-  (passage.desc ?? []).forEach(([q, a], n) => pool.desc.push({ type: 'desc', key: `desc:${n}`, q, a }));
+  (passage.desc ?? []).forEach(([q, a, clue], n) => pool.desc.push({ type: 'desc', key: `desc:${n}`, q, a, clue: clue ?? '' }));
   const text = sentences.map((s) => s.en).join(' ');
   return { ...passage, paras: all, sentences, pool, wordCount: tokenize(text).length };
 }

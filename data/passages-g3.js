@@ -32,6 +32,7 @@ She always sits by the {v:window} and talks about the old town with them. :: い
 Q How long have people worked in the mine? :: They have worked there for more than one hundred years.
 Q Has the woman made new friends? :: Yes, she has.
 J 町の引っこしを通して、女性はどのようなことを学びましたか。 :: 町は建物ではなく、人でできているということ。
+J 町の人々が、2つの選択肢から今の道を選んだのは、なぜだと考えられますか。 :: 鉱山が、長い間、人々によい暮らしをあたえてくれたから。 :: it has given them a good life
 ! north=北部; whole=まるごとの; iron=鉄; mine=鉱山; however=しかし; choice=選択; chose=choose（選ぶ）の過去形; church=教会
 ~ ground=地面
 
@@ -66,6 +67,7 @@ He has not finished his work yet, and I have just bought a notebook for mine. ::
 Q How often has Tsubasa counted stars? :: He has counted them once a month.
 Q How many street lights has the city changed? :: It has changed two hundred street lights.
 J 7年前より見える星が減ったのは、なぜですか。 :: 町の明かりが明るくなりすぎたから。
+J 筆者がノートを買ったのは、何をするためだと考えられますか。 :: 自分も星を数えて、記録をつけるため。 :: I have just bought a notebook for mine
 ! tube=筒; circle=円; disappear=消える; copy=写し; envelope=封筒; record=記録; data=資料; officer=職員; hill=丘
 ~ light=照らす
 
@@ -97,6 +99,7 @@ If someone keeps it, it can grow again. :: だれかが持ち続ければ、ま�
 Q What did Marie start to make? :: She started to make a dictionary.
 Q How long did she work on it? :: She worked on it for seven years.
 J 筆者は、言葉を何にたとえていますか。また、それはなぜですか。 :: 種。だれかが持ち続ければ、また育つことができるから。
+J 小さな男の子が夕食のときにウクチュムニ語で水をたのむことから、この言葉は今どうなっていると考えられますか。 :: マリーの死後も子どもに受けつがれ、毎日の生活で使われている。 :: a small boy asks for water in Wukchumni
 ! language=言語; Native American=アメリカ先住民の; dictionary=辞書; type=（文字を）打つ; daughter=娘; seed=種; nobody else=ほかにだれも〜ない
 ~ keep=持ち続ける; work on=〜に取り組む
 
@@ -137,6 +140,7 @@ Saki: Then I will bring her my mother's homemade pickles tomorrow. :: サキ：�
 Q What has Mark's class made? :: They have made a list of questions.
 Q What will Saki bring to Ms. Costa tomorrow? :: She will bring her mother's homemade pickles (to her).
 J コスタ先生が、もう全員の名前を知っているのはなぜですか。 :: 毎日ちがうクラスで昼食を食べているから。
+J 納豆のにおいをかいだとき、コスタ先生はどのように感じたと考えられますか。 :: 何にも驚かないと言っていたのに、においに驚いた。 :: she smelled it and became very quiet
 ! fried=油であげた; insect=虫; smell=においをかぐ; list=一覧; homemade=手作りの; pickles=つけもの
 
 @g3-u02
@@ -168,6 +172,7 @@ They are full of stories. :: 物語がいっぱいつまっているのです。
 Q What were the father's old jeans made into? :: They were made into a pencil case.
 Q Who collects old jeans in the writer's city? :: A small company does.
 J 筆者は、なぜ筆箱の穴を気にしないのですか。 :: 父が富士山に登ったときにできた、思い出のある穴だから。
+J 数回しか着ていない服が捨てられることを、筆者はどう思っていると考えられますか。 :: もったいない（よくない）と思っている。 :: Clothes are not just things to wear.
 ! liter=リットル; cotton=綿; cloth=布; worn=wear（着る）の過去分詞; throw away=捨てる; collect=集める; turn into=〜に変える; hole=穴; mind=気にする
 ~ wear=着る
 
@@ -200,6 +205,7 @@ Great work is often done by many, but only one is remembered. :: 偉大な仕事
 Q When was the medicine brought to the town? :: It was brought there early in the morning.
 Q How old was Togo? :: He was twelve (years old).
 J 筆者は最後の文で、どのようなことを言おうとしていますか。 :: 偉大な仕事は大勢でなされるのに、覚えてもらえるのはその中の1人だけだということ。
+J たくさんの犬の中でバルトが世界中で有名になったのは、なぜだと考えられますか。 :: 最後の夜に走り、町に薬をとどけた犬だから。 :: On the last night / the medicine was brought to the town
 ! statue=像; medicine=薬; take part in=〜に参加する; cover=おおう; save=救う; however=しかし; dangerous=危険な
 
 # 3 :: The Sign on the Mountain :: 山の石碑 :: 防災 :: g3-u01
@@ -230,6 +236,7 @@ What messages are {v:kept} in your town? :: あなたの町では、どのよう
 Q Where did the water stop in 2011? :: It stopped about one hundred meters below the stone.
 Q Has the rule been kept for a long time? :: Yes, it has.
 J 筆者は、石碑の言葉がどのようにして今まで残ってきたと言っていますか。 :: 親から子へと伝えられてきた。
+J 村の人々が、伝えたいことを石にほって残したのは、なぜだと考えられますか。 :: 長い年月がたっても、子どもたちの代まで伝わるようにするため。 :: they decided to leave a message for their children
 ! sign=標識、しるし; tsunami=津波; twice=2度; none of=〜のうち1つも〜ない; reporter=記者; message=伝言
 ~ point=地点; ground=土地
 
@@ -261,6 +268,7 @@ My grandmother {v:touched} the lines on her own face and laughed. :: 祖母は�
 Q Was the grandmother angry about the bowl? :: No, she was not.
 Q Who joined the pieces of the bowl? :: An old craftsman did.
 J 職人が割れた線をかくさないのは、なぜですか。 :: 割れた線も、茶わんの一生の一部だから。
+J 祖母が自分の顔の線にさわって言った "Mine, too" には、どのような意味がこめられていると考えられますか。 :: （例）自分のしわも、生きてきた人生の一部で美しいという意味。 :: they are a part of the bowl's life / more beautiful than before
 ! bowl=茶わん; terrible=ひどくつらい; piece=かけら; craftsman=職人; join=つなぐ; natural=天然の; glue=接着剤; cover=おおう; hide=かくす
 ~ drop by ~=-; line=線、しわ
 
@@ -292,6 +300,7 @@ We only need a place {f:to speak|speak}. :: 話すための場所があればよ
 Q What color is the phone in the box? :: It is black.
 Q How many children did the father come with? :: He came with three children.
 J 庭師が電話を置いたのは、どのような思いからですか。 :: 亡くなったいとこに話したいことがたくさんあり、風に言葉を運んでほしいという思い。
+J 父親は、だれに向かって「赤ちゃんが歩けるようになった」と話したと考えられますか。 :: 亡くなった家族（例：子どもたちの母親）。 :: to talk to their lost families
 ! connect=つなぐ; gardener=庭師; cousin=いとこ; earthquake=地震
 ~ light=（表情が）明るい、軽い; leave=去る; ring=鳴る
 
@@ -324,6 +333,7 @@ I still like bread, but now I know how to {v:see} a shoe. :: 今でもパンは�
 Q What did Ms. Nagai tell the writer to do after ten minutes? :: She told the writer to look at the shoe again.
 Q Did the writer want to work at a shoe repair shop at first? :: No, the writer did not.
 J 筆者は、くつの持ち主について、くつを見てどのようなことを想像しましたか。2つ書きなさい。 :: 足が悪いこと。海辺を歩くのが好きなこと。
+J 最後の日に店に来たお年寄りは、だれだと考えられますか。 :: 筆者がみがいたくつの持ち主。 :: There was some white sand in it / go to the beach again
 ! repair=修理; owner=店主、持ち主; boring=つまらない; thin=うすい; probably=たぶん; sand=砂
 
 # 3 :: Why Do We Yawn? :: なぜあくびをするのか :: 科学 :: g3-u02
@@ -353,6 +363,7 @@ Your friend may be trying to listen with a cool brain. :: 友達は、冷えた�
 Q When do babies start to yawn? :: They start to yawn before they are born.
 Q About how many of the people yawned in the test? :: About half of them did.
 J 友達が話の途中であくびをしても、怒らないほうがよいのはなぜですか。 :: 頭（脳）を冷やして、話を聞こうとしているのかもしれないから。
+J 近くの人があくびをしているのを見ると、自分はどうなりやすいと考えられますか。 :: 自分もあくびをしやすくなる。 :: Yawns also move from one person to another.
 ! yawn=あくび（をする）; used to=昔は〜した; support=支持する; brain=脳; owner=飼い主; maybe=もしかすると; way=方法
 ~ cool=冷やす、冷たい; hot=熱い; enough=十分な
 
@@ -397,6 +408,7 @@ Rio: It is not easy {f:to find|find} a friend like you. :: リオ：あなたの
 Q When is the English contest? :: It is next week.
 Q What did Rio want Leo to do? :: She wanted him to listen to her speech and be honest.
 J レオが、数字よりもカメの話がよいと考えたのはなぜですか。 :: 人は数字を忘れるが、カメの話は忘れないから。
+J リオが、はじめのスピーチにカメの話を入れていなかったのは、なぜだと考えられますか。 :: 自分だけの小さな話にすぎないと思っていたから。 :: I thought it was only my own small story.
 ! honest=正直な; speech=スピーチ; contest=コンテスト; plastic=プラスチック; decide=決める; sea turtle=ウミガメ
 ~ call for=〜を求めて呼ぶ
 
@@ -429,6 +441,7 @@ If you share a story before you check it, you {f:are drawing|draw} the same moun
 Q When did a mapmaker in London draw the mountains? :: He drew them in 1798.
 Q What happened to the mountains after the traveler told people the truth? :: They disappeared from most maps.
 J 「同じ山をかいていることになる」とは、どのような行動のことですか。 :: 確かめていない話を、そのまま人に広めること。
+J 地図の中の山が、だんだん長くなっていったのは、なぜだと考えられますか。 :: 地図職人が確かめずに写し、写すうちに形が変わっていったから。 :: They just copied his and sold their maps.
 ! mapmaker=地図職人; explain=説明する; copy=写す; area=地域; reach=着く; hill=丘; disappear=消える; share=広める; truth=本当のこと
 ~ even=〜さえ
 
@@ -462,6 +475,7 @@ We gave him the third sandwich. :: 私たちは、3つ目のサンドイッチ�
 Q What time did the note say? :: It said six.
 Q Who planted the plum tree? :: The old man's mother did.
 J 男性が「うれしい」と言ったのは、なぜですか。 :: 母が植えた梅の木が、今も生きていたから。
+J 男性に3つ目のサンドイッチをあげたとき、筆者たちの気持ちはどう変わっていたと考えられますか。 :: （例）はじめはこわかったが、男性に親しみを感じていた。 :: I was a little afraid / We gave him the third sandwich.
 ! note=メモ; nervous=緊張して; struck=strike（時を打つ）の過去形; plant=植える; plum=梅; as soon as=〜するとすぐに; alive=生きて; glad=うれしい
 ~ ring=鳴る
 
@@ -493,6 +507,7 @@ So when you walk on red leaves this fall, please say thank you to their hard {v:
 Q When is the red color made? :: It is made in the fall.
 Q What does the writer say a tree is like? :: The writer says that it is like a small factory.
 J 赤い色の役割について、一部の科学者はどのように考えていますか。 :: 木が養分をすべて取りもどすまで、葉を太陽から守っている。
+J 秋にくもりの日が続くと、葉の赤い色はどうなると考えられますか。 :: あまり明るい赤にならない。 :: the days are sunny, the red becomes brighter
 ! leaves=leaf（葉）の複数形; factory=工場; in fact=実は; disappear=消える; protect=守る; ground=地面
 ~ leaves=leaf:葉; save=たくわえる; food=養分; drop=落とす; bright=あざやかな
 
@@ -525,6 +540,7 @@ I think that it knows my songs now. :: 今では、木は私の歌を知って�
 Q What did the writer hear after shouting again and again? :: The writer heard only the wind.
 Q Did the writer stop crying near the tree? :: Yes, the writer did.
 J 道に迷ったとき、木をだきしめるとよいのはなぜですか。 :: 1つの場所にとどまるので、見つけてもらいやすいから。
+J 森での出来事のあと、筆者はおじの "hug a tree" という言葉をどう思っていると考えられますか。 :: 本当に役に立つ、大切な教えだと思っている。 :: Since that day, I have visited the tree every fall.
 ! get lost=道に迷う; hug=だきしめる; joke=じょうだん; forest=森; shout=さけぶ; arm=うで; as soon as=〜するとすぐに; follow=追いかける
 ~ lose=-
 
@@ -568,6 +584,7 @@ Tom: Well, let's {v:share} it! :: トム：うーん、分けようよ。
 Q Does Emi know what the mark means at first? :: No, she does not.
 Q Where did Tom learn about the farmer? :: He learned about him from a video.
 J 動画の農家の人は、チョコレートを食べて何がわかったと言いましたか。 :: 外国の人が、なぜ自分たちの豆をほしがるのか。
+J 農家の人がチョコレートを食べてほほえんだのは、なぜだと考えられますか。 :: 初めて食べたチョコレートがおいしかったから。 :: Now I know why people in other countries want our beans.
 ! cacao bean=カカオ豆; taste=〜の味がする; expensive=値段が高い; a piece of=1切れの; wonder=〜かなと思う; pay=しはらう; share=分け合う
 ~ mean=意味する; mark=マーク
 
@@ -599,6 +616,7 @@ The woman listened to it every {v:night}, and she slept well. :: 女性は毎晩
 Q What was the old woman looking at? :: She was looking at the dark window.
 Q Does the sister know why she became a doctor? :: Yes, she does.
 J 姉が、いちばん難しいと言っている質問はどのようなものですか。 :: 自分がなぜ病気なのかという質問。
+J お年寄りの女性が "I wonder when I can see it again" と言ったのは、なぜだと考えられますか。 :: 病院にいて、好きな海を見に行けなかったから。 :: I like the sea
 ! medicine=薬; wonder=〜かなと思う; record=録音する; wave=波
 
 # 3 :: How Old Is the Fish? :: 魚は何歳 :: 科学 :: g3-u04
@@ -627,6 +645,7 @@ But their bodies {f:have written|write} everything down. :: でも、その体�
 Q What did scientists check to learn the age of the shark? :: They checked its eyes.
 Q When did scientists study the Greenland shark? :: They studied it in 2016.
 J 「その体はすべてを書きとめてきた」とは、どのようなことですか。 :: 魚やサメの体を調べると、年れいや生きてきた様子がわかるということ。
+J 魚の耳の石の線が細い年は、その魚にとってどのような年だったと考えられますか。 :: 食べ物があまり見つからなかった年。 :: If a line is thick, the fish found a lot of food
 ! inside=〜の中に; age=年れい; microscope=顕微鏡; thick=太い; Greenland shark=ニシオンデンザメ; at least=少なくとも; however=しかし
 ~ tell=わかる
 
@@ -659,6 +678,7 @@ You can order anything after you {f:have said|say} hello. :: あいさつをし�
 Q Where is the noodle shop? :: It is in Kagawa.
 Q Does the writer remember how much the noodles were? :: No, the writer does not.
 J 筆者がこの店で学んだことは何ですか。 :: まずあいさつをすれば、何でも注文できる（受け入れてもらえる）ということ。
+J 店の客たちが筆者に親切にしてくれたのは、なぜだと考えられますか。 :: 筆者が大きな声で「おはようございます」とあいさつしたから。 :: Ten people stopped eating and answered / After that
 ! owner=主人; order=注文する; point to=〜を指さす; bowl=丼; green onion=ねぎ; topping=上にのせる具; paid=pay（はらう）の過去形
 
 @g3-u06
@@ -691,6 +711,7 @@ This time, her father was sitting on his hands to stop himself. :: 今度は、�
 Q Why did the father sit on his hands? :: He did so to stop himself (from helping).
 Q Where was the little girl when the writer saw her last week? :: She was on a tree.
 J 係の人は、子どもの手をいつもにぎっていると、どうなると言っていますか。 :: 自分に何ができるのか、子どもにわからないままになる。
+J 女の子の父親の考えは、木の上の出来事のあと、どのように変わったと考えられますか。 :: すぐに助けず、自分でさせてみようと思うようになった。 :: Her father ran to help / sitting on his hands to stop himself
 ! sign=看板; gate=門; tool=道具; branch=枝; ground=地面; accident=事故; according to=〜によると; himself=彼自身
 ~ cut=切り傷
 
@@ -722,6 +743,7 @@ Asking for help is not a weak thing to do. :: 助けをたのむことは、弱�
 Q What do children put in the robot's box? :: They put trash (a paper cup) in it.
 Q Did the writer ask friends to help? :: Yes, the writer did.
 J 筆者は、このロボットからどのようなことを学びましたか。 :: 助けをたのむことは、弱い行いではないということ。
+J ロボットのいる部屋がいつもきれいなのは、なぜだと考えられますか。 :: 子どもたちが、弱いロボットを助けようと進んでごみを入れるから。 :: Children run to it / a weak robot makes us kind
 ! trash=ごみ; wheel=車輪; floor=床; arm=うで; however=しかし; bow=おじぎ（をする）; lazy=なまけた; machine=機械; by myself=1人で; according to=〜によると
 ~ close=近くに
 
@@ -754,6 +776,7 @@ I want them to {v:hear} it, too. :: みんなにも、その音を聞いてほ�
 Q How long did the writer stay with the aunt? :: The writer stayed with her for two weeks.
 Q Whose ears have changed, according to the aunt? :: The writer's ears have.
 J おばの「あなたの耳が変わったのよ」とは、どのようなことですか。 :: 静かな村で暮らすうちに、筆者が小さな音（川の音）にも気づけるようになったということ。
+J 筆者は、10日目より前の夜、川の音についてどのような様子だったと考えられますか。 :: 川の音はしていたのに、気づいていなかった。 :: The river has not changed
 ! village=村; arm=うで; chopsticks=はし; noisy=うるさい; sleepy=ねむい
 ~ garden=畑
 
@@ -798,6 +821,7 @@ Judge: Bring him the melon! :: 司会：彼にメロンを。
 Q Why are Riku's hands cold? :: Because he is so nervous.
 Q Did Grandma Yone laugh at the end? :: Yes, she did.
 J ヨネがこのコンテストに出るのは、なぜですか。 :: 家には話し相手がおらず、ここでは若い人たちが自分を楽しませようとがんばってくれるから。
+J リクの最後の言葉を聞いて、ヨネが "Oh, no!" と言ったのは、なぜだと考えられますか。 :: （例）みんなを寒くさせるようなじょうだんが、まだたくさんあると知ったから。 :: I know two hundred more jokes.
 ! contest=コンテスト; champion=優勝者; nervous=緊張して; joke=じょうだん; fresh=新鮮な; join=参加する; judge=司会者、審判
 ~ cold=寒い、冷たい
 
@@ -829,6 +853,7 @@ But last week, he {v:said} two words to Ms. Ogawa: "See you." :: でも先週、
 Q What is Hayato's notebook full of? :: It is full of trains (pictures of trains).
 Q Does Hayato talk a lot now? :: No, he does not.
 J 駅の人たちが、ハヤトのことをよく知らなかったのはなぜですか。 :: 人に話しかけられると下を向く、口数の少ない少年だったから。
+J ハヤトが小川さんに "See you" と言ったのは、どのような気持ちになったからだと考えられますか。 :: （例）小川さんに心を開き、また会いたいと思ったから。 :: Hayato still doesn't talk much. But last week, he said two words
 ! bench=ベンチ; drawn=draw（かく）の過去分詞; pencil=鉛筆; carefully=ていねいに; cover=おおう; whole=全体の; floor=床
 
 # 2 :: The Language of Bees :: ミツバチのことば :: 科学 :: g3-u06
@@ -858,6 +883,7 @@ She may be thinking about tonight's {v:dance}. :: 今夜のおどりのことを
 Q What did the dance look like when the food was far away? :: It looked like the number eight.
 Q Can bees find a flower several kilometers away? :: Yes, they can.
 J 人々が最初フリッシュを信じなかったのは、なぜですか。 :: 米つぶより小さな脳しかない虫に、ことばがあるはずがないと思ったから。
+J 仲間が8の字のようなダンスをするのを見たハチは、このあとどうすると考えられますか。 :: 遠くにある食べ物の所まで飛んでいく。 :: When the food was far away, the dance looked like the number eight.
 ! honeybee=ミツバチ; field=野原; exact=正確な; several=いくつかの; insect=虫; brain=脳; grain=つぶ; Nobel Prize=ノーベル賞; return=もどる
 ~ house=巣
 
@@ -919,6 +945,7 @@ The coins and letters {f:put|putting} in it are never counted by Mama Sato. :: �
 Q Who gives vegetables to Mama Sato? :: Farmers do.
 Q Does the man washing dishes have a job now? :: Yes, he does.
 J ママ佐藤が数えるのは、何だけですか。 :: 客の笑顔（ほほえんでいる顔）。
+J ママ佐藤がカレーに値段をつけていないのは、なぜだと考えられますか。 :: （例）お金が少ない人にも、食べに来てほしいから。 :: Pay as much as you can
 ! café=喫茶店; serve=出す; price=値段; owner=店主; taste=味; customer=客; exit=出口; coin=硬貨; count=数える; pay=はらう
 
 @g3-u08
@@ -982,6 +1009,7 @@ But asking "if" can still give us wings. :: でも、「もしも」とたずね
 Q If the grandfather had wings, where would he sit? :: He would sit on the roof of the writer's school.
 Q How old is the writer now? :: The writer is fifteen (years old).
 J 祖父が「まるで鳥になったみたいだ」と言ったのは、なぜですか。 :: 病院にいながら、筆者の電話の画面で自分の庭の花を見ることができたから。
+J もし翼があったら、という質問への祖父の答えから、祖父のどのような気持ちがわかると考えられますか。 :: （例）筆者を大切に思い、見守っていたいという気持ち。 :: watch you in class
 ! wing=翼; fact=事実; wish=〜ならいいのに（と思う）; roof=屋根; screen=画面; as if=まるで〜のように
 
 # 3 :: If the World Were a Village :: 世界がもし村だったら :: 社会 :: g3-u08
@@ -1010,6 +1038,7 @@ I wish everyone {f:had|have} a small village in their {v:heart}. :: だれもが
 Q Would anyone in the village be able to speak all the languages? :: No, nobody would.
 Q Why can't we see the faces of hungry children in the real world? :: Because the real world is so large.
 J 筆者は、世界を100人の村と考えることには、どのような良さがあると言っていますか。 :: 世界のことをもっと簡単に理解でき、困っている人を身近に感じられること。
+J 村の倉庫の話は、現実の世界のどのような問題を表していると考えられますか。 :: 食べ物は足りているのに、必要な人に届いていないという問題。 :: enough food for everyone / would not have enough food
 ! billion=10億; imagine=想像する; neighbor=近所の人; quarter=4分の1; villager=村人; language=言語; storehouse=倉庫; however=しかし; probably=たぶん; real=現実の
 
 # 4 :: What Would You Do? :: きみならどうする :: 会話 :: g3-u07
@@ -1048,5 +1077,6 @@ Mr. Reed: You are already very much {v:like} him, Mina. :: リード先生：あ
 Q What was in Mr. Reed's bag? :: All the money that he had was in it.
 Q What was the old man doing when Mr. Reed ran back? :: He was sitting next to the bag.
 J リード先生が、ミナはその男性に似ていると言ったのは、なぜですか。 :: ミナも、落とした人がもどってくることを考えて、その場で待つと言ったから。
+J お年寄りの男性は、かばんを見つけたとき、どのように考えて行動したと考えられますか。 :: 動かすと持ち主が見つけられなくなると考え、その場で待った。 :: If I moved it, you would not be able to find it.
 ! honest=正直な; for a while=しばらくの間; right away=すぐに; in fact=実は; bench=ベンチ; police=警察
 `);
